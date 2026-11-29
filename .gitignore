@@ -9,3 +9,4 @@ qa_*.png
 dist/
 *.tar.gz
 .env
+miniprogram/project.private.config.json
