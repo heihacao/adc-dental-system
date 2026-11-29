@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "首页",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "mini-bars": "/components/mini-bars/mini-bars",
+    "bar-list": "/components/bar-list/bar-list",
+    "trend-chart": "/components/trend-chart/trend-chart"
+  }
+}

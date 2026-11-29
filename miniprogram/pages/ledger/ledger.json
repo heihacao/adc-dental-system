@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "流水",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "mini-bars": "/components/mini-bars/mini-bars"
+  }
+}

@@ -1,0 +1,43 @@
+.v-head {
+  background: linear-gradient(135deg, #8E74F3 0%, #6C4BE8 55%, #5A3BD4 100%);
+  border-radius: 30rpx;
+  padding: 32rpx 30rpx;
+  color: #fff;
+  margin-bottom: 22rpx;
+  box-shadow: 0 16rpx 36rpx rgba(90, 59, 212, .22);
+}
+.vh-date { font-size: 34rpx; font-weight: 600; }
+.vh-clinic { font-size: 23rpx; opacity: .82; margin-top: 8rpx; }
+.vh-pill {
+  font-size: 21rpx;
+  background: rgba(255, 255, 255, .92);
+  color: #5A3BD4;
+  border-radius: 999rpx;
+  padding: 6rpx 18rpx;
+  font-weight: 600;
+}
+.vh-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, .2);
+}
+.vht-k { font-size: 22rpx; opacity: .82; }
+.vht-v { font-size: 40rpx; font-weight: 700; }
+
+.line {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #F4F1FC;
+}
+.line:last-of-type { border-bottom: none; }
+.l-main { flex: 1; min-width: 0; }
+.l-name { font-size: 27rpx; font-weight: 500; color: #211A3A; }
+.l-meta { font-size: 21rpx; color: #A8A3BC; margin-top: 6rpx; }
+.l-sub { font-size: 28rpx; font-weight: 600; color: #4A32B8; margin-left: 16rpx; }
+
+.total { font-size: 36rpx; font-weight: 700; color: #4A32B8; }
+.total.void { color: #B7B2C8; text-decoration: line-through; font-size: 30rpx; }

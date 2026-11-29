@@ -1,0 +1,94 @@
+<view class="container">
+  <view class="loading" wx:if="{{loading}}">加载中…</view>
+  <view class="banner" wx:elif="{{error}}">{{error}}</view>
+
+  <!-- ==================== 患者 ==================== -->
+  <block wx:elif="{{patient && !isStaff}}">
+    <view class="me fade-in">
+      <view class="me-ava">{{initial}}</view>
+      <view class="me-info">
+        <view class="me-name">{{patient.name}}</view>
+        <view class="me-sub">卡号 P{{patient.patient_id}} · {{patient.phone}}</view>
+      </view>
+      <view class="pill brand nodot me-tag">患者</view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <view class="card-title">过敏症记录</view>
+        <view class="card-sub">{{allergies.length}} 条</view>
+      </view>
+      <view class="alert" wx:if="{{allergies.length}}" style="margin-bottom:0">{{allergyNames}}</view>
+      <view class="muted" wx:else>暂无记录；如需登记请前往门店前台。</view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <view class="card-title">个人档案</view>
+      </view>
+      <view class="dl"><view class="k">出生日期</view><view class="v">{{patient.date_of_birth || '未填写'}}</view></view>
+      <view class="dl"><view class="k">账单地址</view><view class="v">{{patient.billing_address || '未填写'}}</view></view>
+      <view class="dl"><view class="k">紧急联系人</view>
+        <view class="v">{{patient.emergency_contact_name}} {{patient.emergency_contact_phone}}</view></view>
+      <view class="dl" wx:if="{{patient.email}}"><view class="k">邮箱</view><view class="v">{{patient.email}}</view></view>
+      <view class="tip">档案信息由门店维护，修改后将同步到您的登录账号。</view>
+    </view>
+
+    <view class="card menu">
+      <view class="menu-item" bindtap="goVisits">
+        <text>我的就诊记录</text><text class="arr">›</text>
+      </view>
+      <view class="menu-item" bindtap="goInvoices">
+        <text>我的结算单</text><text class="arr">›</text>
+      </view>
+      <view class="menu-item" bindtap="goLedger">
+        <text>消费流水</text><text class="arr">›</text>
+      </view>
+    </view>
+
+    <view class="card menu">
+      <view class="menu-item danger" bindtap="logout">
+        <text>退出登录</text><text class="arr">›</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 员工 ==================== -->
+  <block wx:elif="{{staff && isStaff}}">
+    <view class="me me-staff fade-in">
+      <view class="me-ava staff">{{staff.initial}}</view>
+      <view class="me-info">
+        <view class="me-name">{{staff.user.display_name}}</view>
+        <view class="me-sub">{{staff.user.role_text}} · {{staff.user.scope}}</view>
+      </view>
+      <view class="pill nodot me-tag staff">{{staff.user.role_text}}</view>
+    </view>
+
+    <view class="card">
+      <view class="card-head"><view class="card-title">任职信息</view></view>
+      <view class="dl"><view class="k">登录账号</view><view class="v">{{staff.user.account}}</view></view>
+      <view class="dl"><view class="k">数据范围</view><view class="v">{{staff.user.scope}}</view></view>
+      <view class="dl" wx:if="{{staff.clinic}}"><view class="k">所属门店</view><view class="v">{{staff.clinic.clinic_name}}</view></view>
+      <view class="dl" wx:if="{{staff.clinic}}"><view class="k">门店地址</view><view class="v">{{staff.clinic.postal_address}}</view></view>
+      <view class="dl" wx:if="{{staff.dentist}}"><view class="k">执业资格</view>
+        <view class="v">{{staff.qualText}}</view></view>
+    </view>
+
+    <view class="card menu">
+      <view class="menu-item" bindtap="goSchedule">
+        <text>今日接诊</text><text class="arr">›</text>
+      </view>
+      <view class="menu-item" bindtap="goLedger">
+        <text>收入流水</text><text class="arr">›</text>
+      </view>
+    </view>
+
+    <view class="card menu">
+      <view class="menu-item danger" bindtap="logout">
+        <text>退出登录</text><text class="arr">›</text>
+      </view>
+    </view>
+
+    <view class="tip center">结算单作废、价格调整等敏感操作请在桌面端完成</view>
+  </block>
+</view>

@@ -1,0 +1,212 @@
+<view class="container">
+
+  <!-- ==================== 门店：今日接诊 ==================== -->
+  <block wx:if="{{isStaff}}">
+    <view class="sched-head fade-in">
+      <view class="row-between">
+        <view>
+          <view class="sh-title">{{sched.date || schedDate}} {{sched.weekday}}</view>
+          <view class="sh-sub">{{sched.scope}} · 更新于 {{serverTime}}</view>
+        </view>
+        <view class="live"><view class="dot"></view>实时</view>
+      </view>
+    </view>
+
+    <scroll-view scroll-x class="shift" wx:if="{{shiftDays.length}}">
+      <view class="shift-day {{item.date === schedDate ? 'on' : ''}}" wx:for="{{shiftDays}}" wx:key="date"
+            bindtap="pickShift" data-date="{{item.date}}">
+        <view class="sd-week">{{item.today ? '今天' : '周' + item.week}}</view>
+        <view class="sd-date">{{item.label}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="stat-row" wx:if="{{sched}}">
+      <view class="stat-cell">
+        <view class="sc-num">{{sched.stats.total}}</view><view class="sc-label">预约</view>
+      </view>
+      <view class="stat-cell">
+        <view class="sc-num c-mint">{{sched.stats.attended}}</view><view class="sc-label">已到诊</view>
+      </view>
+      <view class="stat-cell">
+        <view class="sc-num c-rose">{{sched.stats.cancelled}}</view><view class="sc-label">已取消</view>
+      </view>
+      <view class="stat-cell">
+        <view class="sc-num c-brand">{{sched.stats.revenue}}</view><view class="sc-label">已开单</view>
+      </view>
+    </view>
+
+    <view class="loading" wx:if="{{!sched}}">加载中…</view>
+    <view class="empty" wx:elif="{{!sched.items.length}}">这一天暂无预约</view>
+
+    <view class="tl" wx:else>
+      <view class="tl-item" wx:for="{{sched.items}}" wx:key="visit_id">
+        <view class="tl-time">{{item.visit_time}}</view>
+        <view class="tl-axis">
+          <view class="tl-dot {{item.statusCls}}"></view>
+          <view class="tl-line"></view>
+        </view>
+        <view class="tl-card">
+          <view class="row-between">
+            <view class="tc-name">
+              {{item.patient_name}}
+              <text class="tc-allergy" wx:if="{{item.allergy}}">过敏</text>
+            </view>
+            <view class="pill {{item.statusCls}}">{{item.statusText}}</view>
+          </view>
+          <view class="tc-meta">{{item.dentist_name}} · {{item.amountText}}</view>
+          <view class="tc-note" wx:if="{{item.special_note}}">{{item.special_note}}</view>
+          <view class="tc-ops">
+            <view class="op" bindtap="callPatient" data-phone="{{item.patient_phone}}">拨号</view>
+            <view class="op primary" wx:if="{{item.action === 'attend'}}"
+                  bindtap="attend" data-id="{{item.visit_id}}">登记到诊</view>
+            <view class="op" wx:if="{{item.action === 'record'}}"
+                  bindtap="openTreat" data-id="{{item.visit_id}}" data-name="{{item.patient_name}}">
+              记治疗<text wx:if="{{item.detail_count}}"> · {{item.detail_count}} 项</text>
+            </view>
+            <view class="op primary" wx:if="{{item.action === 'record' && item.amount > 0 && sched.can_invoice}}"
+                  bindtap="bill" data-id="{{item.visit_id}}" data-amount="{{item.amountText}}">开结算单</view>
+            <view class="op done" wx:if="{{item.invoice_status === 'ISSUED'}}">已开单 #{{item.invoice_id}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 患者：预约挂号 ==================== -->
+  <block wx:else>
+    <view class="steps">
+      <view class="step {{step >= 1 ? 'on' : ''}}"><text class="sn">1</text>诊所</view>
+      <view class="step-line {{step >= 2 ? 'on' : ''}}"></view>
+      <view class="step {{step >= 2 ? 'on' : ''}}"><text class="sn">2</text>牙医</view>
+      <view class="step-line {{step >= 3 ? 'on' : ''}}"></view>
+      <view class="step {{step >= 3 ? 'on' : ''}}"><text class="sn">3</text>时间</view>
+    </view>
+
+    <!-- 第 1 步 -->
+    <block wx:if="{{step === 1}}">
+      <view class="card cl-card" wx:for="{{clinics}}" wx:key="clinic_id" bindtap="pickClinic" data-index="{{index}}">
+        <view class="cl-ico">🏥</view>
+        <view class="cl-main">
+          <view class="cl-name">{{item.clinic_name}}</view>
+          <view class="cl-addr">{{item.postal_address}}</view>
+          <view class="cl-phone">{{item.phone}}</view>
+        </view>
+        <view class="arrow">›</view>
+      </view>
+    </block>
+
+    <!-- 第 2 步 -->
+    <block wx:elif="{{step === 2}}">
+      <view class="back" bindtap="back">‹ 返回选择诊所</view>
+      <view class="tag-line">已选门店：{{clinic.clinic_name}}</view>
+
+      <view class="card d-card" wx:for="{{dentists}}" wx:key="dentist_id" bindtap="pickDentist" data-index="{{index}}">
+        <view class="d-ava">{{item.initial}}</view>
+        <view class="d-main">
+          <view class="row-between">
+            <view class="d-name">{{item.name}}</view>
+            <view class="pill brand nodot">{{item.visits}} 次接诊</view>
+          </view>
+          <view class="d-quals" wx:if="{{item.qualifications.length}}">
+            <text class="d-qual" wx:for="{{item.qualifications}}" wx:for-item="q" wx:key="*this">{{q}}</text>
+          </view>
+          <view class="d-quals faint" wx:else>暂未登记资格证书</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 第 3 步 -->
+    <block wx:elif="{{step === 3}}">
+      <view class="back" bindtap="back">‹ 返回选择牙医</view>
+      <view class="tag-line">{{clinic.clinic_name}} · {{dentist.name}}</view>
+
+      <scroll-view scroll-x class="days">
+        <view class="day {{index === dayIndex ? 'on' : ''}}" wx:for="{{days}}" wx:key="date"
+              bindtap="pickDay" data-index="{{index}}">
+          <view class="d-week">{{item.week}}</view>
+          <view class="d-date">{{item.label}}</view>
+        </view>
+      </scroll-view>
+
+      <view class="card">
+        <view class="card-head">
+          <view class="card-title">选择时段</view>
+          <view class="card-sub">{{date}}</view>
+        </view>
+        <view class="slots">
+          <view class="slot {{item.available ? '' : 'off'}} {{slot && slot.time === item.time ? 'sel' : ''}}"
+                wx:for="{{slots}}" wx:key="time"
+                bindtap="pickSlot" data-index="{{index}}">
+            {{item.time}}
+          </view>
+        </view>
+        <view class="slot-legend">
+          <text class="dot on"></text>可预约
+          <text class="dot off" style="margin-left:24rpx"></text>已占用
+        </view>
+      </view>
+
+      <view class="card" wx:if="{{treatments.length}}">
+        <view class="card-head">
+          <view class="card-title">拟诊项目</view>
+          <view class="card-sub">选填，便于门店备物</view>
+        </view>
+        <view class="chips">
+          <view class="chip {{item.on ? 'on' : ''}}" wx:for="{{treatments}}" wx:key="treatment_id"
+                bindtap="toggleTreat" data-id="{{item.treatment_id}}">
+            <text>{{item.treatment_name}}</text>
+            <text class="chip-p">{{item.priceText}}</text>
+          </view>
+        </view>
+        <view class="est">
+          <text class="est-k">预估费用</text>
+          <text class="est-v money">{{estimateText}}</text>
+        </view>
+        <view class="est-tip">预估价按标准单价估算，实际以就诊后结算单为准</view>
+      </view>
+
+      <view class="card">
+        <view class="card-head"><view class="card-title">特殊需求</view></view>
+        <textarea class="note" placeholder="例如：对冷水敏感 / 需家属陪同" value="{{note}}"
+                  bindinput="onNote" maxlength="100"></textarea>
+      </view>
+
+      <button class="btn-primary {{submitting || !slot ? 'disabled' : ''}}" bindtap="submit">
+        {{submitting ? '提交中…' : slot ? '确认预约 ' + date + ' ' + slot.time : '请选择时段'}}
+      </button>
+    </block>
+  </block>
+
+  <!-- 记治疗弹层（门店） -->
+  <block wx:if="{{sheetOpen}}">
+    <view class="mask" bindtap="closeSheet"></view>
+    <view class="sheet">
+      <view class="sheet-head">
+        <view class="sheet-title">记录治疗项目</view>
+        <view class="sheet-sub">{{sheetPatient}} · 单价为录入时点快照</view>
+      </view>
+
+      <scroll-view scroll-y class="sheet-body">
+        <view class="trow {{index === sheetPick ? 'on' : ''}}" wx:for="{{sheetTreatments}}" wx:key="treatment_id"
+              bindtap="pickTreat" data-index="{{index}}">
+          <view class="tr-name">{{item.treatment_name}}</view>
+          <view class="tr-price money">{{item.priceText}}</view>
+        </view>
+      </scroll-view>
+
+      <view class="units">
+        <text class="u-k">标准单位数量</text>
+        <view class="stepper">
+          <view class="st-btn" bindtap="stepUnits" data-delta="-1">−</view>
+          <view class="st-val">{{sheetUnits}}</view>
+          <view class="st-btn" bindtap="stepUnits" data-delta="1">+</view>
+        </view>
+      </view>
+
+      <view class="sheet-foot">
+        <view class="btn-ghost sf-cancel" bindtap="closeSheet">取消</view>
+        <button class="btn-primary sf-ok" bindtap="saveTreat">{{sheetSaving ? '保存中…' : '确认记录'}}</button>
+      </view>
+    </view>
+  </block>
+</view>

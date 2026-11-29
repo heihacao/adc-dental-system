@@ -1,0 +1,20 @@
+<!-- 横向占比条：项目结构 / 牙医排行 / 支出构成 -->
+<view class="bl">
+  <view class="bl-row" wx:for="{{items}}" wx:key="index">
+    <view class="bl-head">
+      <view class="bl-name">
+        <text class="bl-rank" wx:if="{{rank}}">{{index + 1}}</text>
+        <text>{{item.name}}</text>
+        <text class="bl-tag" wx:if="{{rank && index === 0}}">领先</text>
+      </view>
+      <view class="bl-value">{{item.amountText}}</view>
+    </view>
+    <view class="bl-track">
+      <view class="bl-fill" style="width:{{item.percent}}%"></view>
+    </view>
+    <view class="bl-foot" wx:if="{{item.sub}}">
+      <text>{{item.sub}}</text>
+      <text wx:if="{{item.ratio !== undefined}}">{{item.ratio}}%</text>
+    </view>
+  </view>
+</view>

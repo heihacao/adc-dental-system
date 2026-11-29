@@ -1,0 +1,307 @@
+/* =========================================================================
+ * ADC 牙科连锁 · 小程序全局样式
+ * 主色调：淡紫（Lavender Purple）—— 医疗场景下既有专业感又不显冰冷
+ * ========================================================================= */
+page {
+  --brand: #6C4BE8;          /* 主紫 */
+  --brand-2: #9B7BF7;        /* 浅紫 */
+  --brand-3: #CBB9FF;        /* 极浅紫 */
+  --brand-ink: #4A32B8;      /* 深紫（文字/强调） */
+  --brand-soft: #EFEAFF;     /* 淡紫底 */
+  --brand-softer: #F8F5FF;   /* 更淡的紫底 */
+
+  --bg: #F5F2FF;
+  --ink: #211A3A;
+  --ink-2: #4B4468;
+  --muted: #7C7794;
+  --faint: #A8A3BC;
+  --line: #EDE9FA;
+
+  --mint: #1FAF91;
+  --mint-soft: #E2F7F1;
+  --rose: #EF5F7F;
+  --rose-soft: #FDE9EE;
+  --amber: #E8952F;
+  --amber-soft: #FDF1E0;
+  --sky: #5B9BF0;
+  --sky-soft: #E8F1FE;
+
+  background: var(--bg);
+  font-size: 28rpx;
+  color: var(--ink);
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  padding: 20rpx 26rpx 60rpx;
+}
+
+/* ---------------- 卡片 ---------------- */
+.card {
+  background: #fff;
+  border-radius: 28rpx;
+  padding: 30rpx 28rpx;
+  margin-bottom: 22rpx;
+  box-shadow: 0 10rpx 30rpx rgba(88, 62, 190, .06);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+}
+
+.card-title::before {
+  content: "";
+  width: 8rpx;
+  height: 26rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(180deg, var(--brand-2), var(--brand));
+  margin-right: 14rpx;
+}
+
+.card-title.plain::before { display: none; }
+
+.card-more {
+  font-size: 24rpx;
+  color: var(--brand);
+}
+
+.card-sub {
+  font-size: 23rpx;
+  color: var(--faint);
+  margin-top: 6rpx;
+}
+
+/* ---------------- 按钮 ---------------- */
+.btn-primary {
+  background: linear-gradient(135deg, #8B6BF5 0%, #6C4BE8 100%);
+  color: #fff;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  height: 92rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 26rpx rgba(108, 75, 232, .26);
+  letter-spacing: 1rpx;
+}
+.btn-primary.disabled { opacity: .45; box-shadow: none; }
+button.btn-primary::after { border: none; }
+
+.btn-ghost {
+  background: #fff;
+  color: var(--brand);
+  border: 1rpx solid var(--brand-3);
+  border-radius: 999rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27rpx;
+  padding: 0 34rpx;
+}
+button.btn-ghost::after { border: none; }
+
+.btn-soft {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  border-radius: 999rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27rpx;
+  padding: 0 34rpx;
+}
+button.btn-soft::after { border: none; }
+
+.btn-danger-ghost {
+  background: #fff;
+  color: var(--rose);
+  border: 1rpx solid #FAD2DC;
+  border-radius: 999rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27rpx;
+  padding: 0 34rpx;
+}
+button.btn-danger-ghost::after { border: none; }
+
+/* ---------------- 标签 ---------------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 40rpx;
+  padding: 0 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+.pill::before {
+  content: "";
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 8rpx;
+  opacity: .85;
+}
+.pill.blue { color: var(--sky); background: var(--sky-soft); }
+.pill.green { color: var(--mint); background: var(--mint-soft); }
+.pill.red { color: var(--rose); background: var(--rose-soft); }
+.pill.grey { color: var(--muted); background: #F2F0F9; }
+.pill.brand { color: var(--brand); background: var(--brand-soft); }
+.pill.amber { color: var(--amber); background: var(--amber-soft); }
+.pill.nodot::before { display: none; }
+
+/* ---------------- 提示条 ---------------- */
+.alert {
+  display: flex;
+  background: var(--rose-soft);
+  border: 1rpx solid #FBD8E1;
+  color: #A32C4C;
+  border-radius: 20rpx;
+  padding: 20rpx 24rpx;
+  font-size: 25rpx;
+  margin-bottom: 22rpx;
+  line-height: 1.6;
+}
+.alert.ok { background: var(--mint-soft); border-color: #CDEFE5; color: #0E6B57; }
+.alert.info { background: var(--brand-soft); border-color: #E2D9FF; color: var(--brand-ink); }
+
+.banner {
+  background: #FDF3DF;
+  border: 1rpx solid #F5E1B6;
+  color: #8A5E12;
+  border-radius: 20rpx;
+  padding: 18rpx 24rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  margin-bottom: 22rpx;
+}
+
+/* ---------------- 通用文本 ---------------- */
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+.money { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.strong { font-weight: 600; }
+
+.empty {
+  text-align: center;
+  color: var(--faint);
+  padding: 80rpx 0;
+  font-size: 26rpx;
+}
+
+.loading {
+  text-align: center;
+  color: var(--faint);
+  padding: 80rpx 0;
+  font-size: 26rpx;
+}
+.loading::after {
+  content: "";
+  display: block;
+  width: 44rpx;
+  height: 44rpx;
+  margin: 20rpx auto 0;
+  border-radius: 50%;
+  border: 4rpx solid var(--brand-soft);
+  border-top-color: var(--brand);
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.row { display: flex; align-items: center; }
+.row-between { display: flex; align-items: center; justify-content: space-between; }
+.divider { height: 1rpx; background: var(--line); margin: 20rpx 0; }
+
+/* ---------------- 表单 ---------------- */
+.field { margin-bottom: 26rpx; }
+.field-label {
+  font-size: 25rpx;
+  color: var(--ink-2);
+  margin-bottom: 12rpx;
+  display: flex;
+  justify-content: space-between;
+}
+.field-input {
+  background: var(--brand-softer);
+  border: 1rpx solid var(--line);
+  border-radius: 20rpx;
+  height: 88rpx;
+  padding: 0 26rpx;
+  font-size: 28rpx;
+  color: var(--ink);
+}
+
+/* ---------------- 键值行 ---------------- */
+.dl { display: flex; font-size: 26rpx; padding: 10rpx 0; }
+.dl .k { width: 168rpx; color: var(--muted); flex: none; }
+.dl .v { color: var(--ink); flex: 1; }
+
+/* ---------------- 顶部渐变头 ---------------- */
+.hero {
+  position: relative;
+  border-radius: 32rpx;
+  padding: 34rpx 30rpx 28rpx;
+  color: #fff;
+  overflow: hidden;
+  background: linear-gradient(135deg, #8E74F3 0%, #6C4BE8 52%, #5A3BD4 100%);
+  box-shadow: 0 16rpx 36rpx rgba(90, 59, 212, .24);
+  margin-bottom: 22rpx;
+}
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .14);
+}
+.hero::before { width: 280rpx; height: 280rpx; top: -140rpx; right: -80rpx; }
+.hero::after { width: 180rpx; height: 180rpx; bottom: -110rpx; left: -50rpx; background: rgba(255,255,255,.08); }
+
+.hero > view { position: relative; z-index: 2; }
+
+/* ---------------- 实时状态 ---------------- */
+.live {
+  display: inline-flex;
+  align-items: center;
+  font-size: 21rpx;
+  color: var(--faint);
+}
+.live .dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: var(--mint);
+  margin-right: 8rpx;
+  box-shadow: 0 0 0 0 rgba(31, 175, 145, .5);
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(31, 175, 145, .45); }
+  70% { box-shadow: 0 0 0 12rpx rgba(31, 175, 145, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(31, 175, 145, 0); }
+}
+
+/* 上滑淡入 */
+.fade-in { animation: fadeIn .32s ease both; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12rpx); }
+  to { opacity: 1; transform: none; }
+}

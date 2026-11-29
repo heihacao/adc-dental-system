@@ -1,0 +1,57 @@
+.mb {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.mb-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.mb-val {
+  font-size: 18rpx;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+  transition: color .2s;
+  white-space: nowrap;
+  height: 26rpx;
+  line-height: 26rpx;
+}
+.mb-val.on { color: #4A32B8; font-weight: 600; }
+
+.mb-track {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.mb-bar {
+  width: 60%;
+  max-width: 44rpx;
+  border-radius: 10rpx 10rpx 6rpx 6rpx;
+  background: linear-gradient(180deg, #D6C9FF 0%, #EDE7FE 100%);
+  transition: height .5s cubic-bezier(.22, .8, .3, 1), background .2s;
+  min-height: 4rpx;
+}
+.mb-bar.on {
+  background: linear-gradient(180deg, #8B6BF5 0%, #6C4BE8 100%);
+  box-shadow: 0 6rpx 14rpx rgba(108, 75, 232, .28);
+}
+
+.mb-label {
+  font-size: 20rpx;
+  color: #A8A3BC;
+  margin-top: 10rpx;
+  height: 28rpx;
+  line-height: 28rpx;
+}
+.mb-label.on { color: #6C4BE8; font-weight: 600; }

@@ -1,0 +1,141 @@
+page {
+  background: #F5F2FF;
+}
+
+.login {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #EDE7FF 0%, #F6F3FF 42%, #F7F5FF 100%);
+  padding-bottom: 60rpx;
+}
+
+/* ---------------- 品牌区 ---------------- */
+.brand {
+  position: relative;
+  padding: 110rpx 56rpx 70rpx;
+  overflow: hidden;
+}
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2rpx solid rgba(108, 75, 232, .12);
+}
+.r1 { width: 420rpx; height: 420rpx; top: -190rpx; right: -160rpx; background: rgba(155, 123, 247, .10); }
+.r2 { width: 260rpx; height: 260rpx; top: 20rpx; right: -110rpx; background: rgba(155, 123, 247, .08); }
+
+.logo {
+  position: relative;
+  width: 116rpx;
+  height: 116rpx;
+  border-radius: 34rpx;
+  background: linear-gradient(135deg, #8E74F3, #6C4BE8);
+  color: #fff;
+  font-size: 38rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16rpx 34rpx rgba(108, 75, 232, .32);
+}
+.brand-name {
+  position: relative;
+  font-size: 46rpx;
+  font-weight: 700;
+  color: #2A1F4D;
+  margin-top: 30rpx;
+  letter-spacing: 1rpx;
+}
+.brand-sub {
+  position: relative;
+  font-size: 23rpx;
+  color: #8B84A8;
+  margin-top: 10rpx;
+}
+.brand-tags {
+  position: relative;
+  display: flex;
+  margin-top: 26rpx;
+}
+.btag {
+  font-size: 21rpx;
+  color: #6C4BE8;
+  background: rgba(255, 255, 255, .78);
+  border: 1rpx solid #E4DCFF;
+  border-radius: 999rpx;
+  padding: 6rpx 18rpx;
+  margin-right: 12rpx;
+}
+
+/* ---------------- 表单卡片 ---------------- */
+.sheet {
+  margin: 0 40rpx;
+  background: #fff;
+  border-radius: 36rpx 36rpx 28rpx 28rpx;
+  padding: 44rpx 40rpx 36rpx;
+  box-shadow: 0 18rpx 50rpx rgba(88, 62, 190, .10);
+}
+.sheet-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #211A3A;
+}
+.sheet-sub {
+  font-size: 23rpx;
+  color: #A8A3BC;
+  margin-top: 8rpx;
+  margin-bottom: 34rpx;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  background: #F8F5FF;
+  border: 1rpx solid #EDE9FA;
+  border-radius: 22rpx;
+  height: 96rpx;
+  padding: 0 28rpx;
+  margin-bottom: 22rpx;
+}
+.ico { font-size: 30rpx; margin-right: 16rpx; opacity: .55; }
+.ipt { flex: 1; font-size: 29rpx; color: #211A3A; }
+
+.err {
+  font-size: 24rpx;
+  color: #EF5F7F;
+  background: #FDE9EE;
+  border-radius: 16rpx;
+  padding: 14rpx 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.login .btn-primary { margin-top: 8rpx; }
+
+/* ---------------- 演示账号 ---------------- */
+.demo { margin-top: 34rpx; }
+.demo-title {
+  font-size: 22rpx;
+  color: #A8A3BC;
+  margin-bottom: 16rpx;
+}
+.demo-list { display: flex; flex-wrap: wrap; }
+.demo-item {
+  width: 48%;
+  margin-right: 4%;
+  margin-bottom: 14rpx;
+  background: #F8F5FF;
+  border: 1rpx solid #EFEAFF;
+  border-radius: 18rpx;
+  padding: 14rpx 18rpx;
+  box-sizing: border-box;
+}
+.demo-item:nth-child(2n) { margin-right: 0; }
+.d-label { font-size: 24rpx; color: #4A32B8; font-weight: 600; }
+.d-account { font-size: 21rpx; color: #A8A3BC; margin-top: 4rpx; }
+
+.foot {
+  text-align: center;
+  font-size: 21rpx;
+  color: #B7B2C8;
+  margin-top: 22rpx;
+  line-height: 1.6;
+}

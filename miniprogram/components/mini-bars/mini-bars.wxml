@@ -1,0 +1,9 @@
+<view class="mb" style="height:{{height}}rpx">
+  <view class="mb-item" wx:for="{{items}}" wx:key="index" bindtap="pick" data-index="{{index}}">
+    <view class="mb-val {{sel === index ? 'on' : ''}}">{{unit}}{{item.text}}</view>
+    <view class="mb-track">
+      <view class="mb-bar {{sel === index ? 'on' : ''}}" style="height:{{item.h}}%"></view>
+    </view>
+    <view class="mb-label {{sel === index ? 'on' : ''}}">{{item.label}}</view>
+  </view>
+</view>

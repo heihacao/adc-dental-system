@@ -1,0 +1,11 @@
+node_modules/
+data/*.db*
+data/.secret
+qa_*.png
+.edge/
+*.log
+
+# 本地临时与系统产物
+dist/
+*.tar.gz
+.env

@@ -1,0 +1,70 @@
+<view class="container">
+  <view class="loading" wx:if="{{loading}}">加载中…</view>
+  <view class="banner" wx:elif="{{error}}">{{error}}</view>
+
+  <block wx:elif="{{v}}">
+    <view class="v-head fade-in">
+      <view class="row-between">
+        <view>
+          <view class="vh-date">{{v.visit_date}} {{v.visit_time}}</view>
+          <view class="vh-clinic">{{v.clinic_name}}</view>
+        </view>
+        <view class="vh-pill">{{v.status.text}}</view>
+      </view>
+      <view class="vh-total" wx:if="{{v.total_amount}}">
+        <text class="vht-k">治疗合计</text>
+        <text class="vht-v money">{{v.money}}</text>
+      </view>
+    </view>
+
+    <view class="alert" wx:if="{{v.allergies.length}}">
+      ⚠️ 过敏警示：{{v.allergyNames}}　如出现不适请立即告知医生。
+    </view>
+
+    <view class="card">
+      <view class="card-head"><view class="card-title">就诊信息</view></view>
+      <view class="dl"><view class="k">接诊牙医</view><view class="v">{{v.dentist_name}}</view></view>
+      <view class="dl"><view class="k">门店地址</view><view class="v">{{v.postal_address}}</view></view>
+      <view class="dl"><view class="k">门店电话</view><view class="v">{{v.clinic_phone}}</view></view>
+      <view class="dl" wx:if="{{v.special_note}}"><view class="k">特殊需求</view><view class="v">{{v.special_note}}</view></view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <view class="card-title">治疗明细</view>
+        <view class="card-sub" wx:if="{{v.treatments.length}}">{{v.treatments.length}} 项</view>
+      </view>
+      <view class="empty" wx:if="{{!v.treatments.length}}">暂无治疗明细</view>
+      <block wx:else>
+        <view class="line" wx:for="{{v.treatments}}" wx:key="detail_id">
+          <view class="l-main">
+            <view class="l-name">{{item.treatment_name}}</view>
+            <view class="l-meta">{{item.units}} × {{item.price}}（计价时点快照）</view>
+          </view>
+          <view class="l-sub money">{{item.sub}}</view>
+        </view>
+        <view class="divider"></view>
+        <view class="row-between">
+          <view class="muted">合计</view>
+          <view class="total money">{{v.money}}</view>
+        </view>
+      </block>
+    </view>
+
+    <view class="card" wx:if="{{v.invoice}}">
+      <view class="row-between">
+        <view class="card-title plain">结算单 #{{v.invoice.invoice_id}}</view>
+        <view class="pill {{v.invoice.status === 'ISSUED' ? 'green' : 'grey'}}">
+          {{v.invoice.status === 'ISSUED' ? '已开单' : '已作废'}}
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view class="row-between">
+        <view class="muted" style="font-size:24rpx">开单日期 {{v.invoice.invoice_date}}</view>
+        <view class="total money {{v.invoice.status === 'VOID' ? 'void' : ''}}">{{v.invoiceMoney}}</view>
+      </view>
+    </view>
+
+    <view class="btn-soft" bindtap="goBook">再次预约</view>
+  </block>
+</view>

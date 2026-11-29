@@ -1,0 +1,15 @@
+{
+  "appid": "wx12df8c3627ee4297",
+  "projectname": "adc-dental-patient",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": false,
+    "enhance": true
+  },
+  "libVersion": "2.33.0",
+  "description": "ADC 安德鲁牙科连锁 · 患者端小程序（appid 与服务器域名待部署时填写）"
+}

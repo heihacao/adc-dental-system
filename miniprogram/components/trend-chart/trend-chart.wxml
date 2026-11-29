@@ -1,0 +1,4 @@
+<view class="tc" style="height:{{height}}px">
+  <canvas type="2d" id="tc" class="tc-canvas"
+          bindtouchstart="onTouch" bindtouchmove="onTouch" bindtouchend="onLeave"></canvas>
+</view>

@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="loading" wx:if="{{loading}}">加载中…</view>
+  <view class="banner" wx:elif="{{error}}">{{error}}</view>
+
+  <block wx:elif="{{inv}}">
+    <view class="receipt fade-in">
+      <view class="rc-head">
+        <view class="rc-logo">ADC</view>
+        <view class="rc-clinic">{{inv.clinic_name}}</view>
+        <view class="rc-addr">{{inv.clinic_address}}</view>
+        <view class="rc-title">结 算 单</view>
+        <view class="rc-status {{inv.status === 'VOID' ? 'void' : ''}}">
+          {{inv.status === 'ISSUED' ? '已收款' : '已作废'}}
+        </view>
+      </view>
+
+      <view class="rc-meta">
+        <view class="dl"><view class="k">单号</view><view class="v">#{{inv.invoice_id}}</view></view>
+        <view class="dl"><view class="k">开单日期</view><view class="v">{{inv.invoice_date}}</view></view>
+        <view class="dl"><view class="k">患者</view><view class="v">{{inv.patient_name}}</view></view>
+        <view class="dl"><view class="k">就诊</view><view class="v">{{inv.visit_date}} {{inv.visit_time}}</view></view>
+        <view class="dl"><view class="k">接诊牙医</view><view class="v">{{inv.dentist_name}}</view></view>
+      </view>
+
+      <view class="rc-lines">
+        <view class="rc-line head">
+          <text class="c1">项目</text><text class="c2">数量 × 单价</text><text class="c3">金额</text>
+        </view>
+        <view class="rc-line" wx:for="{{inv.lines}}" wx:key="index">
+          <text class="c1">{{item.treatment_name}}</text>
+          <text class="c2">{{item.units}} × {{item.price}}</text>
+          <text class="c3 money">{{item.sub}}</text>
+        </view>
+      </view>
+
+      <view class="rc-total">
+        <view class="rt-k">合计（{{inv.lines.length}} 项）</view>
+        <view class="rt-v money {{inv.status === 'VOID' ? 'void' : ''}}">{{inv.money}}</view>
+      </view>
+
+      <view class="rc-void" wx:if="{{inv.status === 'VOID'}}">
+        该结算单已作废，仅作留痕记录，不作为收费依据。
+      </view>
+
+      <view class="rc-foot">
+        <view>计价口径：治疗明细单价为计价时点快照，历史单据不随调价变动。</view>
+        <view class="rc-sign">安德鲁牙科连锁 · 财务专用</view>
+      </view>
+    </view>
+
+    <view class="tip">如需纸质发票或有疑问，请联系门店前台。</view>
+  </block>
+</view>

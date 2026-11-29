@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/book/book",
+    "pages/ledger/ledger",
+    "pages/profile/profile",
+    "pages/visits/visits",
+    "pages/visit-detail/visit-detail",
+    "pages/invoices/invoices",
+    "pages/invoice-detail/invoice-detail"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F5F2FF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "安德鲁牙科",
+    "backgroundColor": "#F5F2FF",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#A29DBB",
+    "selectedColor": "#6C4BE8",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页" },
+      { "pagePath": "pages/book/book", "text": "预约" },
+      { "pagePath": "pages/ledger/ledger", "text": "流水" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "usingComponents": {},
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

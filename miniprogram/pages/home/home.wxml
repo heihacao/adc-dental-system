@@ -1,0 +1,226 @@
+<view class="container">
+  <view class="loading" wx:if="{{loading}}">加载中…</view>
+  <view class="banner" wx:elif="{{error}}">{{error}}</view>
+
+  <!-- ================= 患者首页 ================= -->
+  <block wx:elif="{{p && !isStaff}}">
+    <view class="hero fade-in">
+      <view class="row-between">
+        <view class="hero-id">
+          <view class="hi">{{greeting}}，{{p.patient.name}}</view>
+          <view class="hi-sub">卡号 P{{p.patient.patient_id}} · {{p.patient.phone}}</view>
+        </view>
+        <view class="avatar">{{p.initial}}</view>
+      </view>
+
+      <view class="next" wx:if="{{p.next}}">
+        <view class="next-label">下次就诊</view>
+        <view class="next-main">
+          <text class="next-date">{{p.next.visit_date}} {{p.next.week}} {{p.next.visit_time}}</text>
+          <text class="next-cd">{{p.next.countdown}}</text>
+        </view>
+        <view class="next-sub">{{p.next.dentist_name}} · {{p.next.clinic_name}}</view>
+      </view>
+      <view class="next empty-next" wx:else>
+        <view class="next-label">当前没有待就诊的预约</view>
+        <view class="next-sub">口腔检查建议每 6 个月一次</view>
+      </view>
+
+      <view class="hero-stats">
+        <view><view class="s-num">{{p.stats.upcoming}}</view><view class="s-label">待就诊</view></view>
+        <view><view class="s-num">{{p.stats.visits}}</view><view class="s-label">历史就诊</view></view>
+        <view><view class="s-num">{{p.stats.spentText}}</view><view class="s-label">累计支出</view></view>
+      </view>
+    </view>
+
+    <!-- 过敏警示 -->
+    <view class="alert" wx:if="{{p.allergies.length}}">
+      ⚠️ 过敏警示：{{p.allergyNames}}　就诊前请主动告知医生。
+    </view>
+    <view class="alert ok" wx:else>暂无过敏记录，如已确诊过敏请到前台补录档案。</view>
+
+    <!-- 复诊提醒 -->
+    <view class="card recall" wx:if="{{p.recall && p.recall.due}}">
+      <view class="row-between">
+        <view>
+          <view class="recall-title">该复诊了</view>
+          <view class="recall-sub">{{p.recall.stateText}}，上次就诊 {{p.recall.last_date}}</view>
+          <view class="recall-sub">上次治疗：{{p.recall.treatment || '常规检查'}}</view>
+        </view>
+        <view class="btn-soft recall-btn" bindtap="goBook">去预约</view>
+      </view>
+    </view>
+
+    <!-- 快捷入口 -->
+    <view class="quick fade-in">
+      <view class="q-item" bindtap="goBook">
+        <view class="q-ico q1">📅</view><view class="q-label">预约挂号</view>
+      </view>
+      <view class="q-item" bindtap="goLedger">
+        <view class="q-ico q2">🧾</view><view class="q-label">消费流水</view>
+      </view>
+      <view class="q-item" bindtap="goVisits">
+        <view class="q-ico q3">🦷</view><view class="q-label">就诊记录</view>
+      </view>
+      <view class="q-item" bindtap="callClinic">
+        <view class="q-ico q4">📞</view><view class="q-label">联系门店</view>
+      </view>
+    </view>
+
+    <!-- 消费趋势 -->
+    <view class="card">
+      <view class="card-head">
+        <view class="card-title">近 6 个月支出</view>
+        <view class="card-more" bindtap="goLedger">明细 ›</view>
+      </view>
+      <view class="spend-top">
+        <view class="spend-total money">{{p.spend.totalText}}</view>
+        <view class="spend-hint">合计 · 单月最高 {{p.spend.peak.label}}</view>
+      </view>
+      <mini-bars values="{{p.spend.values}}" labels="{{p.spend.labels}}" height="{{160}}" />
+      <view class="chart-tip">点击柱形查看当月金额</view>
+    </view>
+
+    <!-- 项目构成 -->
+    <view class="card" wx:if="{{p.composition.length}}">
+      <view class="card-head">
+        <view class="card-title">支出构成</view>
+        <view class="card-sub">近一年</view>
+      </view>
+      <bar-list items="{{p.composition}}" />
+    </view>
+
+    <!-- 即将就诊 -->
+    <view class="card" wx:if="{{p.upcoming.length}}">
+      <view class="card-head">
+        <view class="card-title">即将就诊</view>
+        <view class="card-more" bindtap="goVisits">全部 ›</view>
+      </view>
+      <view class="up-item" wx:for="{{p.upcoming}}" wx:key="visit_id"
+            bindtap="openVisit" data-id="{{item.visit_id}}">
+        <view class="up-date">
+          <view class="up-d">{{item.visit_date}}</view>
+          <view class="up-w">{{item.week || ''}} {{item.visit_time}}</view>
+        </view>
+        <view class="up-main">
+          <view class="up-doc">{{item.dentist_name}}</view>
+          <view class="up-clinic">{{item.clinic_name}}</view>
+        </view>
+        <view class="arrow">›</view>
+      </view>
+    </view>
+
+    <!-- 最近就诊 -->
+    <view class="card">
+      <view class="card-head">
+        <view class="card-title">最近就诊</view>
+        <view class="card-more" bindtap="goVisits">全部 ›</view>
+      </view>
+      <view class="empty" wx:if="{{!p.recent.length}}">还没有就诊记录</view>
+      <view class="r-row" wx:for="{{p.recent}}" wx:key="visit_id"
+            bindtap="openVisit" data-id="{{item.visit_id}}">
+        <view class="r-dot"></view>
+        <view class="r-main">
+          <view class="r-line1">{{item.dentist_name}} · {{item.clinic_name}}</view>
+          <view class="r-line2">{{item.visit_date}} · {{item.money}}</view>
+        </view>
+        <view class="pill {{item.statusCls}}">{{item.status}}</view>
+      </view>
+    </view>
+
+    <view class="sync">数据更新于 {{serverTime}} · 下拉可刷新</view>
+  </block>
+
+  <!-- ================= 门店经营看板 ================= -->
+  <block wx:elif="{{d && isStaff}}">
+    <view class="hero staff-hero fade-in">
+      <view class="row-between">
+        <view>
+          <view class="hi">{{d.scope}}</view>
+          <view class="hi-sub">{{d.role_text}} · {{d.server_time}} 实时同步</view>
+        </view>
+        <view class="live live-light" bindtap="refreshNow">
+          <view class="dot"></view>刷新
+        </view>
+      </view>
+
+      <view class="kpi-main">
+        <view class="kpi-label">今日营收</view>
+        <view class="kpi-value money">{{d.kpi.todayText}}</view>
+        <view class="kpi-delta {{d.kpi.todayDeltaCls}}">
+          {{d.kpi.todaySub}} · 今日 {{d.kpi.today_invoices}} 单
+        </view>
+      </view>
+
+      <view class="hero-stats">
+        <view><view class="s-num">{{d.kpi.today_visits}}</view><view class="s-label">今日预约</view></view>
+        <view><view class="s-num">{{d.kpi.today_attended}}</view><view class="s-label">已到诊</view></view>
+        <view><view class="s-num">{{d.kpi.attenText}}</view><view class="s-label">30 天到诊率</view></view>
+      </view>
+    </view>
+
+    <view class="kpi-grid">
+      <view class="kpi-cell">
+        <view class="kc-label">本月营收</view>
+        <view class="kc-value money">{{d.kpi.monthText}}</view>
+        <view class="kc-sub {{d.kpi.monthDeltaCls}}">{{d.kpi.monthDeltaText}} 环比</view>
+      </view>
+      <view class="kpi-cell">
+        <view class="kc-label">客单价</view>
+        <view class="kc-value money">{{d.kpi.avgText}}</view>
+        <view class="kc-sub">{{d.kpi.month_invoices}} 单</view>
+      </view>
+    </view>
+
+    <!-- 营收趋势 -->
+    <view class="card">
+      <view class="card-head">
+        <view class="card-title">近 14 天营收</view>
+        <view class="card-sub">合计 {{d.trend.totalText}}</view>
+      </view>
+      <trend-chart values="{{d.trend.values}}" labels="{{d.trend.labels}}" height="{{184}}" />
+      <view class="chart-foot">
+        <view class="cf-item"><text class="cf-k">日均</text><text class="cf-v money">{{d.trend.avgText}}</text></view>
+        <view class="cf-item"><text class="cf-k">峰值</text><text class="cf-v money">{{d.trend.peakText}}</text></view>
+      </view>
+      <view class="chart-tip">点击曲线查看当日营收</view>
+    </view>
+
+    <!-- 项目结构 -->
+    <view class="card" wx:if="{{d.mix.length}}">
+      <view class="card-head">
+        <view class="card-title">收入结构</view>
+        <view class="card-sub">近 30 天</view>
+      </view>
+      <bar-list items="{{d.mix}}" />
+    </view>
+
+    <!-- 牙医排行 -->
+    <view class="card" wx:if="{{d.rank.length}}">
+      <view class="card-head">
+        <view class="card-title">牙医业绩</view>
+        <view class="card-sub">近 30 天</view>
+      </view>
+      <bar-list items="{{d.rank}}" rank="{{true}}" />
+    </view>
+
+    <!-- 最近开单 -->
+    <view class="card">
+      <view class="card-head">
+        <view class="card-title">最近开单</view>
+        <view class="card-more" bindtap="goLedger">收入流水 ›</view>
+      </view>
+      <view class="empty" wx:if="{{!d.latest.length}}">暂无开单记录</view>
+      <view class="l-row" wx:for="{{d.latest}}" wx:key="invoice_id" bindtap="goLedger">
+        <view class="l-badge">#{{item.invoice_id}}</view>
+        <view class="l-main">
+          <view class="l-name">{{item.patient_name}}</view>
+          <view class="l-sub">{{item.invoice_date}} · {{item.dentist_name}}</view>
+        </view>
+        <view class="l-money money">{{item.money}}</view>
+      </view>
+    </view>
+
+    <view class="sync">数据每 12 秒自动同步 · 更新于 {{serverTime}}</view>
+  </block>
+</view>

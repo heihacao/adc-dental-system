@@ -1,0 +1,71 @@
+# =========================================================================
+# ADC 牙科连锁管理系统 · Nginx 反向代理模板（生产部署用）
+#
+# 使用方法：
+#   1. 将 __DOMAIN__ 替换为你的域名（当前留空待部署时填写）
+#   2. 将 __CERT_PATH__ / __CERT_KEY__ 替换为 HTTPS 证书路径（小程序强制 https）
+#   3. cp 到 /etc/nginx/conf.d/adc.conf 后 nginx -s reload
+#   4. Node 服务建议用 pm2 常驻：pm2 start server/index.js --name adc-api
+# =========================================================================
+
+upstream adc_api {
+    server 127.0.0.1:3700;
+}
+
+server {
+    listen 80;
+    server_name __DOMAIN__;          # ← 部署时填写域名，当前留空
+
+    # Web 管理端（静态）
+    root /srv/adc/adc-full/web;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # API 反向代理到 Node 服务
+    location /api/ {
+        proxy_pass http://adc_api;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+
+    # 健康检查（供负载均衡 / 云监控探活）
+    location = /healthz {
+        proxy_pass http://adc_api;
+    }
+}
+
+# HTTPS（小程序正式环境必须）
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name __DOMAIN__;          # ← 部署时填写域名
+
+    ssl_certificate     __CERT_PATH__;   # ← 填写证书路径
+    ssl_certificate_key __CERT_KEY__;   # ← 填写私钥路径
+
+    root /srv/adc/adc-full/web;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /api/ {
+        proxy_pass http://adc_api;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+
+    location = /healthz {
+        proxy_pass http://adc_api;
+    }
+}

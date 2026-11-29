@@ -1,0 +1,4 @@
+{
+  "desc": "ADC 牙科连锁患者端",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}

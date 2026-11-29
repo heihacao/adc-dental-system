@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{tab === item.key ? 'on' : ''}}" wx:for="{{tabs}}" wx:key="key"
+          bindtap="switchTab" data-key="{{item.key}}">
+      {{item.label}}
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">加载中…</view>
+  <view class="banner" wx:elif="{{error}}">{{error}}</view>
+  <view class="empty" wx:elif="{{!items.length}}">
+    <view>暂无就诊记录</view>
+    <view class="empty-btn btn-soft" bindtap="goBook">去预约挂号</view>
+  </view>
+
+  <view class="card v-card" wx:for="{{items}}" wx:key="visit_id">
+    <view class="v-top">
+      <view class="v-date">
+        <view class="vd-day">{{item.visit_date}}</view>
+        <view class="vd-week">{{item.week}} {{item.visit_time}}</view>
+      </view>
+      <view class="pill {{item.statusCls}}">{{item.statusText}}</view>
+    </view>
+
+    <view class="v-body">
+      <view class="v-line">
+        <text class="v-k">牙医</text><text class="v-v">{{item.dentist_name}}</text>
+      </view>
+      <view class="v-line">
+        <text class="v-k">门店</text><text class="v-v">{{item.clinic_name}}</text>
+      </view>
+      <view class="v-line" wx:if="{{item.amount}}">
+        <text class="v-k">治疗金额</text><text class="v-v money">{{item.money}}</text>
+      </view>
+      <view class="v-line" wx:if="{{item.invoice_status}}">
+        <text class="v-k">结算单</text>
+        <text class="v-v">{{item.invoice_status === 'ISSUED' ? '已开单' : '已作废'}}</text>
+      </view>
+    </view>
+
+    <view class="v-ops">
+      <view class="btn-ghost v-btn" bindtap="open" data-id="{{item.visit_id}}">查看明细</view>
+      <view class="btn-danger-ghost v-btn" wx:if="{{item.cancellable}}"
+            bindtap="cancel" data-id="{{item.visit_id}}">取消预约</view>
+    </view>
+  </view>
+</view>

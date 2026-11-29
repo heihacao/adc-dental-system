@@ -1,0 +1,53 @@
+<view class="login">
+  <!-- 品牌区 -->
+  <view class="brand">
+    <view class="ring r1"></view>
+    <view class="ring r2"></view>
+    <view class="logo">ADC</view>
+    <view class="brand-name">安德鲁牙科连锁</view>
+    <view class="brand-sub">Andrew's Dental Chain · 智慧口腔服务</view>
+    <view class="brand-tags">
+      <view class="btag">在线预约</view>
+      <view class="btag">电子结算单</view>
+      <view class="btag">经营看板</view>
+    </view>
+  </view>
+
+  <view class="sheet">
+    <view class="sheet-title">账号登录</view>
+    <view class="sheet-sub">患者使用建档手机号，员工使用工号</view>
+
+    <view class="banner" wx:if="{{!configured}}">
+      尚未配置服务器：请在 miniprogram/config.js 填写 BASE_URL；本地调试可在开发者工具
+      「详情 → 本地设置」勾选「不校验合法域名」。
+    </view>
+
+    <view class="input-wrap">
+      <text class="ico">👤</text>
+      <input class="ipt" placeholder="手机号 / 工号" value="{{phone}}" bindinput="onPhone" />
+    </view>
+    <view class="input-wrap">
+      <text class="ico">🔒</text>
+      <input class="ipt" password placeholder="密码" value="{{password}}" bindinput="onPwd" />
+    </view>
+
+    <view class="err" wx:if="{{error}}">{{error}}</view>
+
+    <button class="btn-primary {{loading || !configured ? 'disabled' : ''}}" bindtap="doLogin">
+      {{loading ? '登录中…' : '登 录'}}
+    </button>
+
+    <view class="demo">
+      <view class="demo-title">演示账号（密码均为 123456）</view>
+      <view class="demo-list">
+        <view class="demo-item" wx:for="{{demos}}" wx:key="account"
+              bindtap="fillDemo" data-index="{{index}}">
+          <view class="d-label">{{item.label}}</view>
+          <view class="d-account">{{item.account}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="foot">首次就诊请前往门店前台建档，账号即建档手机号</view>
+  </view>
+</view>

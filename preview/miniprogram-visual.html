@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ADC 牙科连锁 · 小程序视觉稿（淡紫）</title>
+<style>
+  :root{
+    --brand:#6C4BE8; --brand2:#9B7BF7; --brand3:#CBB9FF;
+    --brand-ink:#4A32B8; --brand-soft:#EFEAFF; --brand-softer:#F8F5FF;
+    --bg:#F5F2FF; --ink:#211A3A; --ink2:#4B4468; --muted:#7C7794; --faint:#A8A3BC; --line:#EDE9FA;
+    --mint:#1FAF91; --mint-soft:#E2F7F1; --rose:#EF5F7F; --rose-soft:#FDE9EE; --amber:#E8952F; --amber-soft:#FDF1E0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #EFE8FF 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, #E9F0FF 0%, transparent 55%),
+      #F7F5FF;
+    color:var(--ink); padding:44px 32px 60px;
+  }
+  .head{max-width:1720px;margin:0 auto 30px}
+  .kicker{font-size:12px;letter-spacing:3px;color:var(--brand);font-weight:600}
+  h1{font-size:30px;margin:10px 0 8px;letter-spacing:.5px}
+  .sub{font-size:13px;color:#7C7794;line-height:1.9;max-width:900px}
+  .legend{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .sw{display:flex;align-items:center;gap:7px;font-size:12px;color:#6B6484;background:#fff;border:1px solid #EDE9FA;border-radius:999px;padding:6px 12px}
+  .sw i{width:14px;height:14px;border-radius:5px;display:block}
+
+  .stage{max-width:1720px;margin:0 auto;display:flex;gap:30px;flex-wrap:wrap;justify-content:center}
+  .frame{width:375px}
+  .cap{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;padding:0 4px}
+  .cap b{font-size:14px}
+  .cap span{font-size:11px;color:#A29DBB}
+  .phone{
+    width:375px;height:812px;border-radius:42px;background:#fff;position:relative;overflow:hidden;
+    box-shadow:0 26px 60px rgba(70,44,160,.18), 0 0 0 10px #fff, 0 0 0 11px #EDE9FA;
+    display:flex;flex-direction:column;
+  }
+  .statusbar{
+    height:44px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 26px;font-size:13px;font-weight:600;color:#211A3A;flex:none;
+  }
+  .nav{
+    height:44px;flex:none;display:flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:600;color:#211A3A;
+  }
+  .body{flex:1;overflow:hidden;padding:8px 13px 0;background:var(--bg)}
+  .tabbar{
+    height:62px;flex:none;display:flex;background:#fff;border-top:1px solid #F3F0FC;
+  }
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:#A29DBB}
+  .tab .ic{font-size:17px;opacity:.55}
+  .tab.on{color:var(--brand);font-weight:600}
+  .tab.on .ic{opacity:1}
+
+  /* ---------- 通用组件 ---------- */
+  .card{background:#fff;border-radius:14px;padding:15px 14px;margin-bottom:11px;box-shadow:0 5px 15px rgba(88,62,190,.06)}
+  .ct{font-size:15px;font-weight:600;display:flex;align-items:center}
+  .ct::before{content:"";width:4px;height:13px;border-radius:2px;background:linear-gradient(180deg,var(--brand2),var(--brand));margin-right:7px}
+  .csub{font-size:11px;color:var(--faint)}
+  .chead{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+  .hero{
+    position:relative;border-radius:16px;padding:17px 15px 14px;color:#fff;overflow:hidden;
+    background:linear-gradient(135deg,#8E74F3 0%,#6C4BE8 52%,#5A3BD4 100%);
+    box-shadow:0 8px 18px rgba(90,59,212,.24);margin-bottom:11px;
+  }
+  .hero::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.14);top:-74px;right:-42px}
+  .hero::after{content:"";position:absolute;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.08);bottom:-60px;left:-26px}
+  .hero>*{position:relative;z-index:2}
+  .rowb{display:flex;align-items:center;justify-content:space-between}
+  .hname{font-size:19px;font-weight:600}
+  .hsub{font-size:11.5px;opacity:.82;margin-top:4px}
+  .avatar{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600}
+  .hstats{display:flex;margin-top:14px;padding-top:11px;border-top:1px solid rgba(255,255,255,.18)}
+  .hstats>div{flex:1;text-align:center}
+  .sn{font-size:17px;font-weight:700}
+  .sl{font-size:10.5px;opacity:.8;margin-top:2px}
+
+  .next{margin-top:13px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:10px 12px}
+  .next .nl{font-size:10.5px;opacity:.78}
+  .next .nm{display:flex;align-items:baseline;justify-content:space-between;margin-top:4px}
+  .next .nd{font-size:15px;font-weight:600}
+  .next .cd{font-size:10px;background:rgba(255,255,255,.9);color:#5A3BD4;border-radius:999px;padding:2px 7px;font-weight:600}
+  .next .ns{font-size:11px;opacity:.8;margin-top:3px}
+
+  .alert{border-radius:10px;padding:9px 12px;font-size:12px;line-height:1.6;margin-bottom:11px}
+  .alert.ok{background:var(--mint-soft);border:1px solid #CDEFE5;color:#0E6B57}
+
+  .quick{display:flex;background:#fff;border-radius:14px;padding:13px 0 11px;margin-bottom:11px;box-shadow:0 5px 15px rgba(88,62,190,.06)}
+  .q{flex:1;text-align:center}
+  .q .qi{width:42px;height:42px;margin:0 auto 5px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .q .ql{font-size:11px;color:var(--ink2)}
+  .q1{background:#EFEAFF}.q2{background:#E8F1FE}.q3{background:#E2F7F1}.q4{background:#FDF1E0}
+
+  .pill{display:inline-flex;align-items:center;gap:4px;height:18px;padding:0 8px;border-radius:999px;font-size:10px;font-weight:500}
+  .pill::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.85}
+  .pill.green{color:var(--mint);background:var(--mint-soft)}
+  .pill.blue{color:#5B9BF0;background:#E8F1FE}
+  .pill.grey{color:var(--muted);background:#F2F0F9}
+  .pill.brand{color:var(--brand);background:var(--brand-soft)}
+  .pill.nodot::before{display:none}
+
+  .bars{display:flex;align-items:flex-end;gap:8px;height:78px;margin-top:6px}
+  .bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+  .bars .bv{font-size:9px;color:transparent}
+  .bars .bar{width:56%;max-width:22px;border-radius:5px 5px 3px 3px;background:linear-gradient(180deg,#D6C9FF,#EDE7FE)}
+  .bars .b.on .bar{background:linear-gradient(180deg,#8B6BF5,#6C4BE8);box-shadow:0 3px 7px rgba(108,75,232,.28)}
+  .bars .b.on .bv{color:var(--brand-ink);font-weight:600}
+  .bars .bl{font-size:9.5px;color:var(--faint)}
+  .bars .b.on .bl{color:var(--brand);font-weight:600}
+
+  .bl{margin-top:2px}
+  .bl .r{margin-bottom:11px}
+  .bl .r:last-child{margin-bottom:0}
+  .bl .h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px}
+  .bl .n{font-size:12px;color:#3B3358;display:flex;align-items:center;gap:5px}
+  .bl .n .rk{width:15px;height:15px;border-radius:5px;background:#EFEAFF;color:var(--brand);font-size:9.5px;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .bl .v{font-size:11.5px;font-weight:600;color:var(--brand-ink)}
+  .bl .t{height:6px;border-radius:999px;background:#F3F0FC;overflow:hidden}
+  .bl .f{height:100%;border-radius:999px;background:linear-gradient(90deg,#B49CFB,#6C4BE8)}
+  .bl .ft{display:flex;justify-content:space-between;font-size:9.5px;color:var(--faint);margin-top:4px}
+
+  .lr{display:flex;align-items:center;padding:7px 0;border-bottom:1px solid #F4F1FC}
+  .lr:last-child{border-bottom:none;padding-bottom:0}
+  .lr .dot{width:7px;height:7px;border-radius:50%;background:var(--brand3);margin-right:9px}
+  .lr .m{flex:1;min-width:0}
+  .lr .t1{font-size:12.5px;color:var(--ink)}
+  .lr .t2{font-size:10.5px;color:var(--faint);margin-top:2px}
+
+  /* ---------- 门店看板 ---------- */
+  .kg{display:flex;gap:9px;margin-bottom:11px}
+  .kc{flex:1;background:#fff;border-radius:13px;padding:13px 12px;box-shadow:0 5px 15px rgba(88,62,190,.06)}
+  .kcl{font-size:10.5px;color:var(--muted)}
+  .kcv{font-size:18px;font-weight:700;margin-top:4px}
+  .kcs{font-size:10px;color:var(--faint);margin-top:3px}
+  .kcs.up{color:var(--mint)}.kcs.down{color:var(--rose)}
+  .kpi-label{font-size:11px;opacity:.8}
+  .kpi-value{font-size:30px;font-weight:700;margin-top:3px;letter-spacing:.5px}
+  .kpi-delta{font-size:11px;margin-top:5px;opacity:.92}
+  .live{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 10px;color:#fff}
+  .live i{width:6px;height:6px;border-radius:50%;background:#7CF0CE}
+  .chartwrap{margin-top:4px}
+  .cf{display:flex;gap:7px;margin-top:8px}
+  .cf>div{flex:1;background:var(--brand-softer);border-radius:8px;padding:7px 9px}
+  .cf .k{font-size:9.5px;color:var(--faint);display:block}
+  .cf .v{font-size:13px;font-weight:600;color:var(--brand-ink);display:block;margin-top:2px}
+
+  /* ---------- 接诊 ---------- */
+  .shift{display:flex;gap:6px;margin:9px 0 11px}
+  .sd{flex:1;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 0;text-align:center}
+  .sd .w{font-size:9.5px;color:var(--faint)}
+  .sd .d{font-size:11.5px;font-weight:600;margin-top:2px}
+  .sd.on{background:linear-gradient(150deg,#8B6BF5,#6C4BE8);border-color:var(--brand)}
+  .sd.on .w,.sd.on .d{color:#fff}
+  .srow{display:flex;background:#fff;border-radius:12px;padding:10px 0;margin-bottom:11px;box-shadow:0 5px 15px rgba(88,62,190,.06)}
+  .srow>div{flex:1;text-align:center}
+  .srow .n{font-size:15px;font-weight:700}
+  .srow .l{font-size:9.5px;color:var(--faint);margin-top:2px}
+  .c-mint{color:var(--mint)}.c-brand{color:var(--brand)}.c-rose{color:var(--rose)}
+
+  .tl{display:flex;gap:0}
+  .tl .time{width:42px;flex:none;font-size:11px;font-weight:600;color:var(--brand-ink);padding-top:12px}
+  .tl .axis{width:16px;flex:none;display:flex;flex-direction:column;align-items:center;padding-top:14px}
+  .tl .axis i{width:8px;height:8px;border-radius:50%;background:#5B9BF0;flex:none}
+  .tl .axis i.g{background:var(--mint)}
+  .tl .axis u{flex:1;width:1px;background:var(--line);margin:4px 0}
+  .tl .c{flex:1;background:#fff;border-radius:12px;padding:11px 12px;margin:0 0 8px 7px;box-shadow:0 4px 12px rgba(88,62,190,.05)}
+  .tl .nm{font-size:13px;font-weight:600;display:flex;align-items:center;gap:5px}
+  .tl .al{font-size:8.5px;color:var(--rose);background:var(--rose-soft);border-radius:3px;padding:1px 4px;font-weight:500}
+  .tl .meta{font-size:10.5px;color:var(--muted);margin-top:4px}
+  .tl .ops{display:flex;gap:6px;margin-top:8px}
+  .op{font-size:10.5px;color:var(--brand);border:1px solid #DFD6FF;border-radius:999px;padding:4px 11px}
+  .op.p{background:linear-gradient(135deg,#8B6BF5,#6C4BE8);color:#fff;border-color:transparent}
+  .op.d{color:var(--mint);border-color:#CDEFE5;background:#F1FCF8}
+
+  /* ---------- 流水 ---------- */
+  .seg{display:flex;background:#EFEAFF;border-radius:999px;padding:3px;margin-bottom:11px}
+  .seg>div{flex:1;text-align:center;font-size:11px;color:var(--muted);padding:6px 0;border-radius:999px}
+  .seg>div.on{background:#fff;color:var(--brand-ink);font-weight:600;box-shadow:0 2px 6px rgba(108,75,232,.14)}
+  .search{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;height:40px;padding:0 14px;margin-bottom:9px;box-shadow:0 5px 15px rgba(88,62,190,.06);font-size:12px;color:var(--faint)}
+  .dh{display:flex;align-items:baseline;justify-content:space-between;padding:5px 4px 6px}
+  .dh .d{font-size:12px;font-weight:600;color:var(--ink2)}
+  .dh .d span{font-size:9.5px;color:var(--faint);font-weight:400;margin-left:3px}
+  .dh .s{font-size:11.5px;font-weight:600;color:var(--mint)}
+  .dh .s span{font-size:9.5px;color:var(--faint);font-weight:400;margin-left:4px}
+  .flow{display:flex;background:#fff;border-radius:12px;padding:10px 11px;margin-bottom:7px;border-left:3px solid var(--brand3);box-shadow:0 4px 12px rgba(88,62,190,.05)}
+  .flow .tm{width:40px;flex:none;font-size:10.5px;color:var(--muted);padding-top:2px}
+  .flow .bd{flex:1;min-width:0}
+  .flow .top{display:flex;align-items:baseline;justify-content:space-between}
+  .flow .pn{font-size:12.5px;font-weight:600}
+  .flow .mm{font-size:13px;font-weight:700;color:var(--brand-ink)}
+  .flow .sj{font-size:10.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .flow .ft{display:flex;align-items:center;gap:5px;font-size:9.5px;color:var(--faint);margin-top:4px}
+  .flow .ft .pill{margin-left:auto;height:16px}
+  .sync{text-align:center;font-size:9.5px;color:#B7B2C8;margin:8px 0 4px}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="kicker">ANDREW'S DENTAL CHAIN · MINI PROGRAM</div>
+  <h1>小程序视觉稿 · 淡紫主色调</h1>
+  <div class="sub">
+    按「患者 + 门店」双端重构后的四个主界面。主色 #6C4BE8，浅底 #F5F2FF，卡片圆角 14px（对应 28rpx）。
+    图表为自绘组件（折线用 Canvas 2D，柱状与占比条用 CSS），生产环境数值由接口实时下发，本页为静态示意。
+  </div>
+  <div class="legend">
+    <div class="sw"><i style="background:linear-gradient(135deg,#8E74F3,#6C4BE8)"></i>主紫 #6C4BE8</div>
+    <div class="sw"><i style="background:#EFEAFF"></i>淡紫底 #EFEAFF</div>
+    <div class="sw"><i style="background:#F5F2FF"></i>页面底色</div>
+    <div class="sw"><i style="background:#1FAF91"></i>收入 / 正向</div>
+    <div class="sw"><i style="background:#EF5F7F"></i>作废 / 警示</div>
+    <div class="sw"><i style="background:#E8952F"></i>提醒</div>
+  </div>
+</div>
+
+<div class="stage">
+
+  <!-- ==================== 1. 患者首页 ==================== -->
+  <div class="frame">
+    <div class="cap"><b>01 患者 · 首页</b><span>健康档案 + 支出可视化</span></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+      <div class="nav">首页</div>
+      <div class="body">
+        <div class="hero">
+          <div class="rowb">
+            <div>
+              <div class="hname">下午好，魏思远</div>
+              <div class="hsub">卡号 P46 · 13810006165</div>
+            </div>
+            <div class="avatar">魏</div>
+          </div>
+          <div class="next">
+            <div class="nl">下次就诊</div>
+            <div class="nm">
+              <div class="nd">11-19 周四 09:30</div>
+              <div class="cd">明天</div>
+            </div>
+            <div class="ns">黄文博 · 静安旗舰诊所</div>
+          </div>
+          <div class="hstats">
+            <div><div class="sn">1</div><div class="sl">待就诊</div></div>
+            <div><div class="sn">38</div><div class="sl">历史就诊</div></div>
+            <div><div class="sn">16.0万</div><div class="sl">累计支出</div></div>
+          </div>
+        </div>
+
+        <div class="alert ok">暂无过敏记录，如已确诊过敏请到前台补录档案。</div>
+
+        <div class="quick">
+          <div class="q"><div class="qi q1">📅</div><div class="ql">预约挂号</div></div>
+          <div class="q"><div class="qi q2">🧾</div><div class="ql">消费流水</div></div>
+          <div class="q"><div class="qi q3">🦷</div><div class="ql">就诊记录</div></div>
+          <div class="q"><div class="qi q4">📞</div><div class="ql">联系门店</div></div>
+        </div>
+
+        <div class="card">
+          <div class="chead"><div class="ct">近 6 个月支出</div><div class="csub">明细 ›</div></div>
+          <div style="display:flex;align-items:baseline;gap:7px;margin-bottom:2px">
+            <div style="font-size:23px;font-weight:700">¥16.0万</div>
+            <div class="csub">合计 · 单月最高 9 月</div>
+          </div>
+          <div class="bars" id="bars-patient"></div>
+        </div>
+
+        <div class="card">
+          <div class="chead"><div class="ct">支出构成</div><div class="csub">近一年</div></div>
+          <div class="bl" id="mix-patient"></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab on"><span class="ic">🏠</span>首页</div>
+        <div class="tab"><span class="ic">📅</span>预约</div>
+        <div class="tab"><span class="ic">🧾</span>流水</div>
+        <div class="tab"><span class="ic">👤</span>我的</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. 门店看板 ==================== -->
+  <div class="frame">
+    <div class="cap"><b>02 门店 · 经营看板</b><span>实时 KPI + 趋势图</span></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+      <div class="nav">首页</div>
+      <div class="body">
+        <div class="hero">
+          <div class="rowb">
+            <div>
+              <div class="hname" style="font-size:17px">静安旗舰诊所</div>
+              <div class="hsub">门店主管 · 22:46:27 实时同步</div>
+            </div>
+            <div class="live"><i></i>刷新</div>
+          </div>
+          <div style="margin-top:13px">
+            <div class="kpi-label">今日营收</div>
+            <div class="kpi-value">¥2,400</div>
+            <div class="kpi-delta">较昨日 +2,400 · 今日 2 单</div>
+          </div>
+          <div class="hstats">
+            <div><div class="sn">5</div><div class="sl">今日预约</div></div>
+            <div><div class="sn">2</div><div class="sl">已到诊</div></div>
+            <div><div class="sn">92%</div><div class="sl">30 天到诊率</div></div>
+          </div>
+        </div>
+
+        <div class="kg">
+          <div class="kc">
+            <div class="kcl">本月营收</div>
+            <div class="kcv">9.9万</div>
+            <div class="kcs up">+1.2万 环比</div>
+          </div>
+          <div class="kc">
+            <div class="kcl">客单价</div>
+            <div class="kcv">¥4,132</div>
+            <div class="kcs">24 单</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="chead"><div class="ct">近 14 天营收</div><div class="csub">合计 ¥8.7万</div></div>
+          <div class="chartwrap" id="trend-staff"></div>
+          <div class="cf">
+            <div><span class="k">日均</span><span class="v">¥6,214</span></div>
+            <div><span class="k">峰值</span><span class="v">¥3.6万</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="chead"><div class="ct">收入结构</div><div class="csub">近 30 天</div></div>
+          <div class="bl" id="mix-staff"></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab on"><span class="ic">🏠</span>首页</div>
+        <div class="tab"><span class="ic">📅</span>预约</div>
+        <div class="tab"><span class="ic">🧾</span>流水</div>
+        <div class="tab"><span class="ic">👤</span>我的</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. 今日接诊 ==================== -->
+  <div class="frame">
+    <div class="cap"><b>03 门店 · 今日接诊</b><span>到诊 → 记治疗 → 开单</span></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+      <div class="nav">今日接诊</div>
+      <div class="body">
+        <div style="padding:2px 4px 0">
+          <div style="font-size:17px;font-weight:600">2026-11-18 周三</div>
+          <div style="font-size:11px;color:var(--faint);margin-top:3px">静安旗舰诊所 · 更新于 22:46:31</div>
+        </div>
+
+        <div class="shift">
+          <div class="sd"><div class="w">周日</div><div class="d">11/15</div></div>
+          <div class="sd"><div class="w">周一</div><div class="d">11/16</div></div>
+          <div class="sd"><div class="w">周二</div><div class="d">11/17</div></div>
+          <div class="sd on"><div class="w">今天</div><div class="d">11/18</div></div>
+          <div class="sd"><div class="w">周四</div><div class="d">11/19</div></div>
+          <div class="sd"><div class="w">周五</div><div class="d">11/20</div></div>
+        </div>
+
+        <div class="srow">
+          <div><div class="n">5</div><div class="l">预约</div></div>
+          <div><div class="n c-mint">2</div><div class="l">已到诊</div></div>
+          <div><div class="n c-rose">0</div><div class="l">已取消</div></div>
+          <div><div class="n c-brand">¥2,400</div><div class="l">已开单</div></div>
+        </div>
+
+        <div class="tl">
+          <div class="time">11:00</div>
+          <div class="axis"><i class="g"></i><u></u></div>
+          <div class="c">
+            <div class="rowb"><div class="nm">杨睿</div><div class="pill green">已到诊</div></div>
+            <div class="meta">黄文博 · ¥1,200</div>
+            <div class="ops"><div class="op">拨号</div><div class="op d">已开单 #900</div></div>
+          </div>
+        </div>
+
+        <div class="tl">
+          <div class="time">14:00</div>
+          <div class="axis"><i></i><u></u></div>
+          <div class="c">
+            <div class="rowb"><div class="nm">王子涵 <span class="al">过敏</span></div><div class="pill blue">已预约</div></div>
+            <div class="meta">陈志远 · ¥0</div>
+            <div style="font-size:10px;color:var(--brand);background:var(--brand-softer);border-radius:6px;padding:5px 7px;margin-top:6px;line-height:1.5">
+              意向项目：超声波洁牙（预估 ¥280）
+            </div>
+            <div class="ops"><div class="op">拨号</div><div class="op p">登记到诊</div></div>
+          </div>
+        </div>
+
+        <div class="tl">
+          <div class="time">16:00</div>
+          <div class="axis"><i></i><u></u></div>
+          <div class="c">
+            <div class="rowb"><div class="nm">郭婷</div><div class="pill green">已到诊</div></div>
+            <div class="meta">黄文博 · ¥610</div>
+            <div class="ops">
+              <div class="op">拨号</div>
+              <div class="op">记治疗 · 2 项</div>
+              <div class="op p">开结算单</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl">
+          <div class="time">16:30</div>
+          <div class="axis"><i></i></div>
+          <div class="c">
+            <div class="rowb"><div class="nm">刘睿</div><div class="pill blue">已预约</div></div>
+            <div class="meta">林嘉怡 · ¥0</div>
+            <div class="ops"><div class="op">拨号</div><div class="op p">登记到诊</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><span class="ic">🏠</span>首页</div>
+        <div class="tab on"><span class="ic">📅</span>预约</div>
+        <div class="tab"><span class="ic">🧾</span>流水</div>
+        <div class="tab"><span class="ic">👤</span>我的</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. 收入流水 ==================== -->
+  <div class="frame">
+    <div class="cap"><b>04 门店 · 收入流水</b><span>区间 + 日小计 + 逐笔</span></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+      <div class="nav">收入流水</div>
+      <div class="body">
+        <div class="hero">
+          <div class="rowb">
+            <div>
+              <div class="kpi-label">静安旗舰诊所 · 近 7 天收入</div>
+              <div class="kpi-value" style="font-size:28px">¥18,010</div>
+            </div>
+            <div class="live"><i></i>实时</div>
+          </div>
+          <div class="hstats">
+            <div><div class="sn">10</div><div class="sl">收款笔数</div></div>
+            <div><div class="sn">¥1,801</div><div class="sl">客单价</div></div>
+            <div><div class="sn">0</div><div class="sl">作废笔数</div></div>
+          </div>
+        </div>
+
+        <div class="seg">
+          <div class="on">近 7 天</div><div>近 30 天</div><div>近 90 天</div>
+        </div>
+
+        <div class="card">
+          <div class="chead"><div class="ct">日收款走势</div><div class="csub">峰值 ¥9,060</div></div>
+          <div class="bars" id="bars-ledger"></div>
+        </div>
+
+        <div class="search">🔍 搜索患者姓名 / 手机号</div>
+
+        <div class="dh"><div class="d">11/18 <span>周三</span></div><div class="s">+¥5,760<span>2 笔</span></div></div>
+        <div class="flow">
+          <div class="tm">11:00</div>
+          <div class="bd">
+            <div class="top"><div class="pn">杨睿</div><div class="mm">+¥1,200</div></div>
+            <div class="sj">全瓷冠修复、初诊检查与方案设计</div>
+            <div class="ft">黄文博 <span>·</span> #900 <span class="pill green">已收款</span></div>
+          </div>
+        </div>
+        <div class="flow">
+          <div class="tm">11:30</div>
+          <div class="bd">
+            <div class="top"><div class="pn">肖睿</div><div class="mm">+¥1,200</div></div>
+            <div class="sj">树脂充填（单面）等 2 项</div>
+            <div class="ft">黄文博 <span>·</span> #899 <span class="pill green">已收款</span></div>
+          </div>
+        </div>
+
+        <div class="dh"><div class="d">11/16 <span>周一</span></div><div class="s">+¥3,110<span>1 笔</span></div></div>
+        <div class="flow">
+          <div class="tm">15:30</div>
+          <div class="bd">
+            <div class="top"><div class="pn">蒋思远</div><div class="mm">+¥3,110</div></div>
+            <div class="sj">显微根管治疗（单根）等 3 项</div>
+            <div class="ft">孙悦 <span>·</span> #897 <span class="pill green">已收款</span></div>
+          </div>
+        </div>
+
+        <div class="sync">每 15 秒自动同步 · 更新于 22:46:33</div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><span class="ic">🏠</span>首页</div>
+        <div class="tab"><span class="ic">📅</span>预约</div>
+        <div class="tab on"><span class="ic">🧾</span>流水</div>
+        <div class="tab"><span class="ic">👤</span>我的</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ---------- 柱状图 ---------- */
+function bars(el, values, labels, opts) {
+  opts = opts || {};
+  var max = Math.max.apply(null, values.concat([1]));
+  var last = values.length - 1;
+  var html = '';
+  values.forEach(function (v, i) {
+    var on = opts.highlight === false ? false : (i === (opts.on === undefined ? last : opts.on));
+    var h = v <= 0 ? 2 : Math.max(8, Math.round((v / max) * 68));
+    var txt = v >= 10000 ? (v / 10000).toFixed(1) + '万' : Math.round(v);
+    html += '<div class="b' + (on ? ' on' : '') + '">' +
+      '<div class="bv">' + (on ? '¥' + txt : '·') + '</div>' +
+      '<div class="bar" style="height:' + h + 'px"></div>' +
+      '<div class="bl">' + labels[i] + '</div></div>';
+  });
+  el.innerHTML = html;
+}
+
+/* ---------- 占比条 ---------- */
+function barList(el, items, rank) {
+  var html = '';
+  items.forEach(function (it, i) {
+    html += '<div class="r">' +
+      '<div class="h"><div class="n">' +
+      (rank ? '<span class="rk">' + (i + 1) + '</span>' : '') + it.name + '</div>' +
+      '<div class="v">' + it.value + '</div></div>' +
+      '<div class="t"><div class="f" style="width:' + it.percent + '%"></div></div>' +
+      '<div class="ft"><span>' + (it.sub || '') + '</span><span>' + (it.ratio != null ? it.ratio + '%' : '') + '</span></div>' +
+      '</div>';
+  });
+  el.innerHTML = html;
+}
+
+/* ---------- 折线（SVG，模拟 Canvas 绘制效果） ---------- */
+function trend(el, values, labels) {
+  var w = 313, h = 92, pl = 4, pr = 4, pt = 16, pb = 16;
+  var max = Math.max.apply(null, values) * 1.18;
+  var n = values.length, step = (w - pl - pr) / (n - 1);
+  function x(i) { return pl + step * i; }
+  function y(v) { return pt + (1 - v / max) * (h - pt - pb); }
+  var d = 'M' + x(0) + ',' + y(values[0]);
+  for (var i = 1; i < n; i++) {
+    var mx = (x(i - 1) + x(i)) / 2;
+    d += ' C' + mx + ',' + y(values[i - 1]) + ' ' + mx + ',' + y(values[i]) + ' ' + x(i) + ',' + y(values[i]);
+  }
+  var area = d + ' L' + x(n - 1) + ',' + (h - pb) + ' L' + x(0) + ',' + (h - pb) + ' Z';
+  var grid = '';
+  for (var g = 0; g < 3; g++) {
+    var gy = pt + ((h - pt - pb) / 2) * g;
+    grid += '<line x1="' + pl + '" y1="' + gy + '" x2="' + (w - pr) + '" y2="' + gy + '" stroke="#F0ECFB"/>';
+  }
+  var labs = '';
+  var every = Math.ceil(n / 5);
+  labels.forEach(function (l, i) {
+    if (i % every !== 0 && i !== n - 1) return;
+    labs += '<text x="' + x(i) + '" y="' + (h - 3) + '" font-size="9" fill="#A8A3BC" text-anchor="middle">' + l + '</text>';
+  });
+  el.innerHTML =
+    '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
+    '<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0%" stop-color="#6C4BE8" stop-opacity=".22"/>' +
+    '<stop offset="100%" stop-color="#6C4BE8" stop-opacity=".01"/></linearGradient>' +
+    '<linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">' +
+    '<stop offset="0%" stop-color="#9B7BF7"/><stop offset="100%" stop-color="#6C4BE8"/></linearGradient></defs>' +
+    grid +
+    '<path d="' + area + '" fill="url(#ag)"/>' +
+    '<path d="' + d + '" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<circle cx="' + x(n - 1) + '" cy="' + y(values[n - 1]) + '" r="5.5" fill="#6C4BE8" opacity=".16"/>' +
+    '<circle cx="' + x(n - 1) + '" cy="' + y(values[n - 1]) + '" r="3.2" fill="#fff" stroke="#6C4BE8" stroke-width="2"/>' +
+    labs + '</svg>';
+}
+
+/* ---------- 渲染 ---------- */
+bars(document.getElementById('bars-patient'),
+  [5200, 36290, 39560, 48260, 19840, 6580],
+  ['6月', '7月', '8月', '9月', '10月', '11月'], { on: 3 });
+
+barList(document.getElementById('mix-patient'), [
+  { name: '种植体植入（单颗）', value: '¥7.9万', percent: 51, ratio: 51, sub: '占比 51%' },
+  { name: '全瓷冠修复', value: '¥5.0万', percent: 32, ratio: 32, sub: '占比 32%' },
+  { name: '显微根管治疗', value: '¥1.3万', percent: 8, ratio: 8, sub: '占比 8%' },
+  { name: '其他', value: '¥1.4万', percent: 9, ratio: 9, sub: '占比 9%' }
+]);
+
+trend(document.getElementById('trend-staff'),
+  [5980, 0, 7700, 980, 6100, 3720, 36480, 80, 9060, 0, 0, 3110, 0, 2400],
+  ['11/5', '11/6', '11/7', '11/8', '11/9', '11/10', '11/11', '11/12', '11/13', '11/14', '11/15', '11/16', '11/17', '11/18']);
+
+barList(document.getElementById('mix-staff'), [
+  { name: '种植体植入（单颗）', value: '¥4.3万', percent: 49, ratio: 49, sub: '12 件' },
+  { name: '全瓷冠修复', value: '¥2.1万', percent: 24, ratio: 24, sub: '9 件' },
+  { name: '显微根管治疗', value: '¥8,800', percent: 10, ratio: 10, sub: '6 件' },
+  { name: '正畸复诊调整', value: '¥6,200', percent: 7, ratio: 7, sub: '11 件' },
+  { name: '超声波洁牙', value: '¥3,500', percent: 4, ratio: 4, sub: '14 件' }
+]);
+
+bars(document.getElementById('bars-ledger'),
+  [80, 9060, 0, 0, 3110, 0, 5760],
+  ['11/12', '11/13', '11/14', '11/15', '11/16', '11/17', '11/18'], { on: 6 });
+</script>
+</body>
+</html>

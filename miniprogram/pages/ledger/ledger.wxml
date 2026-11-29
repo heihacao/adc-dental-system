@@ -1,0 +1,134 @@
+<view class="container">
+  <view class="loading" wx:if="{{loading}}">加载中…</view>
+  <view class="banner" wx:elif="{{error}}">{{error}}</view>
+
+  <!-- ==================== 患者：消费流水 ==================== -->
+  <block wx:elif="{{p && !isStaff}}">
+    <view class="hero fade-in">
+      <view class="row-between">
+        <view>
+          <view class="lg-label">累计支出</view>
+          <view class="lg-total money">{{p.summary.totalText}}</view>
+        </view>
+        <view class="lg-month">
+          <view class="lg-m-label">本月</view>
+          <view class="lg-m-value money">{{p.summary.monthText}}</view>
+        </view>
+      </view>
+      <view class="hero-stats">
+        <view><view class="s-num">{{p.summary.count}}</view><view class="s-label">结算笔数</view></view>
+        <view><view class="s-num">{{p.summary.avgText}}</view><view class="s-label">单次均价</view></view>
+        <view><view class="s-num">{{p.summary.void_count}}</view><view class="s-label">作废单据</view></view>
+      </view>
+    </view>
+
+    <view class="row-between list-head">
+      <view class="card-title">按账单查看</view>
+      <view class="card-more" bindtap="goInvoices">结算单列表 ›</view>
+    </view>
+
+    <view class="empty" wx:if="{{!p.groups.length}}">还没有消费记录</view>
+
+    <view class="month" wx:for="{{p.groups}}" wx:key="month" wx:for-item="g">
+      <view class="month-head">
+        <view class="mh-label">{{g.label}}</view>
+        <view class="mh-sum">-{{g.amountText}}<text class="mh-cnt">{{g.count}} 笔</text></view>
+      </view>
+
+      <view class="inv" wx:for="{{g.items}}" wx:key="invoice_id"
+            bindtap="openInvoice" data-id="{{item.invoice_id}}">
+        <view class="inv-left">
+          <view class="inv-ico {{item.status === 'VOID' ? 'void' : ''}}">
+            {{item.status === 'VOID' ? '废' : '收'}}
+          </view>
+        </view>
+        <view class="inv-main">
+          <view class="inv-title">{{item.summary || '结算单'}}</view>
+          <view class="inv-sub">{{item.invoice_date}} · {{item.clinic_name}} · {{item.dentist_name}}</view>
+        </view>
+        <view class="inv-right">
+          <view class="inv-money money {{item.status === 'VOID' ? 'void' : ''}}">{{item.money}}</view>
+          <view class="pill {{item.statusCls}}">{{item.statusText}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="sync">数据更新于 {{serverTime}} · 下拉可刷新</view>
+  </block>
+
+  <!-- ==================== 门店：收入流水 ==================== -->
+  <block wx:elif="{{d && isStaff}}">
+    <view class="hero fade-in">
+      <view class="row-between">
+        <view>
+          <view class="lg-label">{{d.scope}} · 近 {{d.range.days}} 天收入</view>
+          <view class="lg-total money">{{d.summary.totalText}}</view>
+        </view>
+        <view class="live live-light"><view class="dot"></view>实时</view>
+      </view>
+      <view class="hero-stats">
+        <view><view class="s-num">{{d.summary.count}}</view><view class="s-label">收款笔数</view></view>
+        <view><view class="s-num">{{d.summary.avgText}}</view><view class="s-label">客单价</view></view>
+        <view><view class="s-num">{{d.summary.void_count}}</view><view class="s-label">作废笔数</view></view>
+      </view>
+    </view>
+
+    <view class="seg">
+      <view class="seg-item {{days === 7 ? 'on' : ''}}" bindtap="switchDays" data-days="7">近 7 天</view>
+      <view class="seg-item {{days === 30 ? 'on' : ''}}" bindtap="switchDays" data-days="30">近 30 天</view>
+      <view class="seg-item {{days === 90 ? 'on' : ''}}" bindtap="switchDays" data-days="90">近 90 天</view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <view class="card-title">日收款走势</view>
+        <view class="card-sub">峰值 {{d.peakText}}</view>
+      </view>
+      <mini-bars values="{{d.dailyValues}}" labels="{{d.dailyLabels}}" height="{{170}}" highlightLast="{{false}}" />
+      <view class="chart-tip">点击柱形查看当日收款</view>
+    </view>
+
+    <view class="filter">
+      <view class="search">
+        <text class="s-ico">🔍</text>
+        <input class="s-input" placeholder="搜索患者姓名 / 手机号" bindinput="onSearch" value="{{keyword}}" />
+      </view>
+      <view class="tabs">
+        <view class="tab {{status === 'ALL' ? 'on' : ''}}" bindtap="switchStatus" data-status="ALL">全部</view>
+        <view class="tab {{status === 'ISSUED' ? 'on' : ''}}" bindtap="switchStatus" data-status="ISSUED">已收款</view>
+        <view class="tab {{status === 'VOID' ? 'on' : ''}}" bindtap="switchStatus" data-status="VOID">已作废</view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{!d.groups.length}}">该区间没有流水</view>
+
+    <view class="day" wx:for="{{d.groups}}" wx:key="date" wx:for-item="g">
+      <view class="day-head">
+        <view class="dh-date">{{g.label}} <text class="dh-week">{{g.weekday}}</text></view>
+        <view class="dh-sum">+{{g.amountText}}<text class="dh-cnt">{{g.count}} 笔</text></view>
+      </view>
+
+      <view class="flow" wx:for="{{g.items}}" wx:key="invoice_id"
+            bindtap="openInvoice" data-id="{{item.invoice_id}}">
+        <view class="flow-time">{{item.visit_time}}</view>
+        <view class="flow-body">
+          <view class="flow-top">
+            <view class="flow-name">{{item.patient_name}}</view>
+            <view class="flow-money money {{item.status === 'VOID' ? 'void' : ''}}">
+              {{item.status === 'VOID' ? '−' : '+'}}{{item.money}}
+            </view>
+          </view>
+          <view class="flow-sub">{{item.summary}}</view>
+          <view class="flow-foot">
+            <text>{{item.dentist_name}}</text>
+            <text class="dot-sep">·</text>
+            <text>#{{item.invoice_id}}</text>
+            <text class="pill {{item.statusCls}} flow-pill">{{item.statusText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="sync">每 15 秒自动同步 · 更新于 {{serverTime}}</view>
+  </block>
+</view>

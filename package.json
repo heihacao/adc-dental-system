@@ -1,0 +1,19 @@
+{
+  "name": "adc-dental-chain",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ADC 安德鲁牙科连锁管理系统 · 服务端（Node.js 零依赖，支持 SQLite / MySQL）",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed:reset": "node server/seed-reset.js",
+    "test": "node test/api.test.js"
+  },
+  "optionalDependencies": {
+    "mysql2": "^3.11.0"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

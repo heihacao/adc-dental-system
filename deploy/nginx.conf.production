@@ -1,0 +1,72 @@
+# =========================================================================
+# ADC 牙科连锁管理系统 · Nginx 生产配置
+#
+# 域名     ：huanghuacaihub.cn
+# 服务器实例：b0922dce065445a1b53eeefbefe16337
+#
+# 部署步骤：
+#   1. 证书申请完成后，把下方两个 __CERT_PATH__ / __CERT_KEY__ 替换为实际路径
+#      （推荐云厂商免费证书：控制台 SSL 证书 → 申请 DV 证书 → 下载 Nginx 格式）
+#   2. 上传本文件到服务器：/etc/nginx/conf.d/adc.conf（setup.sh 会自动完成）
+#   3. 代码目录约定为 /srv/adc（部署包解压 --strip-components=1 后的目录）
+#   4. nginx -t && nginx -s reload
+#   5. Node 服务由 systemd 守护：systemctl enable --now adc-api（见 deploy/setup.sh）
+#
+# 注意：备案通过前，80/443 不允许对外提供服务——本文件在备案通过后再启用。
+# 备案期间可保留 listen 80 的 503 返回（见文件末尾注释）。
+# =========================================================================
+
+upstream adc_api {
+    server 127.0.0.1:3700;
+}
+
+# ---------- HTTP：全站 301 跳转 HTTPS（小程序/浏览器均强制 https） ----------
+server {
+    listen 80;
+    server_name huanghuacaihub.cn;
+
+    # 备案核验期间如需保留可访问性检查，可临时放开下面这行、注释 return 301
+    # return 503;
+
+    return 301 https://$host$request_uri;
+}
+
+# ---------- HTTPS 主站 ----------
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name huanghuacaihub.cn;
+
+    ssl_certificate     __CERT_PATH__;        # ← 申请证书后填写，如 /etc/nginx/certs/huanghuacaihub.cn.pem
+    ssl_certificate_key __CERT_KEY__;         # ← 如 /etc/nginx/certs/huanghuacaihub.cn.key
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_ciphers         HIGH:!aNULL:!MD5;
+    ssl_session_cache   shared:ADC:10m;
+
+    # Web 管理端（静态）
+    root /srv/adc/web;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # API 反向代理到 Node 服务（同源，无需跨域）
+    location /api/ {
+        proxy_pass http://adc_api;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+
+    # 健康检查（云监控 / 负载均衡探活）
+    location = /healthz {
+        proxy_pass http://adc_api;
+    }
+
+    # 安全响应头
+    add_header X-Content-Type-Options nosniff;
+    add_header X-Frame-Options SAMEORIGIN;
+}

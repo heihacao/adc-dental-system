@@ -1,0 +1,2 @@
+.tc { width: 100%; position: relative; }
+.tc-canvas { width: 100%; height: 100%; }
