@@ -117,7 +117,7 @@ cp server/.env.example server/.env   # 域名已预填，本地调试可改回�
 ### 3.2 Web 端
 
 `web/assets/config.js` 中 `API_BASE` 留空 = 与页面同源（推荐 Nginx 反代 `/api`）；跨域部署时填完整域名。
-网站页脚已预留 ICP 备案号占位（`web/index.html` 的 `.beian-footer`），备案已通过、备案号下发后替换即可。
+网站页脚已悬挂真实 ICP 备案号 **湘ICP备2026059103号-1**（`web/index.html` 的 `.beian-footer`），并链接至工信部备案网站，符合管局要求。
 
 ### 3.3 微信小程序
 
