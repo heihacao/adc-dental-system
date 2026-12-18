@@ -5,16 +5,20 @@
 - **服务端**：Node.js 零依赖（内置 `node:sqlite`），可选切换 MySQL
 - **Web 管理端**：前台预约员 / 牙医 / 诊所主管 / 总部管理员四类角色
 - **微信小程序**：患者端（登录、预约挂号、我的就诊、结算单、个人档案）
-- **域名**：`huanghuacaihub.cn`（备案已通过，已写入全部配置）；**服务器实例**：`b0922dce065445a1b53eeefbefe16337`
+- **域名**：`huanghuacaihub.cn`（备案已通过、已解析、已启用 HTTPS，正式上线）；**服务器实例**：`b0922dce065445a1b53eeefbefe16337`
+- **HTTPS 证书**：Let's Encrypt 免费证书，由服务器 acme.sh 自动签发与续期（webroot 模式，每天检查，到期自动续）
 - **备案材料**：见 `beian/` 目录（总览、预填表、责任书、小程序备案步骤、HTTPS 部署清单）
 
 ## 在线地址
 
 | 入口 | 地址 |
 |---|---|
-| Web 管理端 | https://huanghuacaihub.cn（域名备案已通过；完成 DNS 解析与 HTTPS 后访问） |
+| Web 管理端 | **https://huanghuacaihub.cn**（已上线，HTTP 自动跳 HTTPS，主域名与 www 均可访问） |
+| 健康检查 | https://huanghuacaihub.cn/healthz |
 | 小程序 | 微信搜索「皓齿预约助手」（发布后） |
 | 小程序体验版 | 微信扫码 `docs/小程序体验版二维码.png`（以微信公众平台当前体验版为准） |
+
+> 线上 Web 管理端与小程序体验版共用同一套后端：正式版走 `https://huanghuacaihub.cn`，体验版走云服务器调试口 `http://47.92.72.69:3700`。演示账号密码统一为 `123456`（患者 `13810000000`；员工 `manager` / `dentist` / `reception` / `admin`）。
 
 设计文档（系统分析与设计平时作业）见 `docs/` 目录。
 
