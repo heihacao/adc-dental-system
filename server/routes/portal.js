@@ -228,6 +228,10 @@ on('GET', '/api/portal/home', async (ctx) => {
   const nextIn = next
     ? Math.round((new Date(next.visit_date.replace(/-/g, '/')) - new Date(today.replace(/-/g, '/'))) / 86400000)
     : null;
+  const nextCountdown = nextIn === null ? null
+    : nextIn === 0 ? '就在今天'
+      : nextIn === 1 ? '明天'
+        : `还有 ${nextIn} 天`;
 
   return {
     as_of: new Date().toISOString(),
@@ -235,7 +239,7 @@ on('GET', '/api/portal/home', async (ctx) => {
     patient,
     allergies,
     upcoming,
-    next: next ? { ...next, in_days: nextIn, week: weekdayOf(next.visit_date) } : null,
+    next: next ? { ...next, in_days: nextIn, countdown: nextCountdown, week: weekdayOf(next.visit_date) } : null,
     recent: recent.map((r) => ({ ...r, total_price: r.total_price == null ? null : round2(r.total_price) })),
     spend: { months, total: spendTotal, max: spendMax },
     composition,

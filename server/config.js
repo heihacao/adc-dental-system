@@ -1,7 +1,7 @@
 'use strict';
 /* =========================================================================
  * ADC 牙科连锁管理系统 · 服务端配置
- * 所有部署相关信息（域名、服务器、数据库地址）一律留空，由 .env 注入。
+ * 部署相关信息（域名、服务器、数据库地址）由 .env 注入，仓库内已预填正式域名。
  * 未填写时使用本地开发默认值，保证开箱即跑。
  * ========================================================================= */
 const fs = require('fs');
@@ -49,9 +49,9 @@ const config = {
   server: {
     host: env.HOST || '0.0.0.0',
     port: Number(env.PORT || 3700),
-    // 对外域名：部署后填写，例如 https://adc.example.com（当前留空）
+    // 对外域名：由 .env 注入（仓库模板已预填 https://huanghuacaihub.cn）
     publicBaseUrl: env.PUBLIC_BASE_URL || '',
-    // 小程序 / 前端调用的 API 域名：部署后填写（当前留空）
+    // 小程序 / 前端调用的 API 域名：由 .env 注入（仓库模板已预填 huanghuacaihub.cn）
     apiDomain: env.API_DOMAIN || '',
     corsOrigin: env.CORS_ORIGIN || '*'
   },
@@ -60,7 +60,7 @@ const config = {
     // sqlite | mysql
     driver: (env.DB_DRIVER || 'sqlite').toLowerCase(),
     sqliteFile: path.resolve(DATA_DIR, env.SQLITE_FILE || 'adc.db'),
-    // 以下四项当前留空，部署到数据库服务器时填写
+    // 以下四项由 .env 注入；默认 sqlite 时无需填写，切换 MySQL 时填写
     host: env.DB_HOST || '',
     port: Number(env.DB_PORT || 3306),
     user: env.DB_USER || '',

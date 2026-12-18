@@ -62,7 +62,8 @@ async function main() {
       console.log(`  演示账号     admin · manager · reception · dentist（密码 ${config.auth.demoPassword}）`);
       console.log(`  患者账号     13810000000 起，密码 ${config.auth.demoPassword}`);
     } else {
-      console.log('  演示数据     已存在，跳过播种（如需重建：npm run seed:reset）');
+      const d = result.demo || { pending: 0, future: 0 };
+      console.log(`  演示数据     已存在，已校准今日待接诊 ${d.pending} 个 / 未来预约 ${d.future} 个（如需重建：npm run seed:reset）`);
     }
     console.log(`  启动耗时     ${Date.now() - t0} ms`);
     console.log(line);

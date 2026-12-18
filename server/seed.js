@@ -86,6 +86,103 @@ async function isEmpty() {
   return !row || Number(row.c) === 0;
 }
 
+/* 每次启动都校准演示数据：保证今天每家诊所都有 2 个待接诊预约，
+   并保证重点患者账号有“下次就诊”，避免旧库过期后老师演示时看不到闭环入口。 */
+async function ensureTodayDemo() {
+  const added = { pending: 0, future: 0 };
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const dateStr = ymd(today);
+
+  const clinics = await db.query('SELECT clinic_id FROM clinic ORDER BY clinic_id');
+  const dentists = await db.query('SELECT dentist_id FROM dentist ORDER BY dentist_id');
+  const patients = await db.query('SELECT patient_id FROM patient ORDER BY patient_id');
+  if (!clinics.length || !dentists.length || !patients.length) return added;
+
+  /* 今日待接诊：每个诊所至少 2 个 */
+  const times = ['14:00', '16:30'];
+  for (let ci = 0; ci < clinics.length; ci++) {
+    const clinicId = clinics[ci].clinic_id;
+    const row = await db.get(
+      `SELECT COUNT(*) AS c FROM visit
+        WHERE clinic_id = ? AND visit_date = ? AND attended = 0 AND cancelled = 0`,
+      [clinicId, dateStr]
+    );
+    let need = Math.max(0, 2 - Number(row && row.c ? row.c : 0));
+    for (let k = 0; k < times.length && need > 0; k++) {
+      const dentistId = dentists[(ci + k) % dentists.length].dentist_id;
+      const conflict = await db.get(
+        `SELECT COUNT(*) AS c FROM visit
+          WHERE dentist_id = ? AND visit_date = ? AND visit_time = ? AND cancelled = 0`,
+        [dentistId, dateStr, times[k]]
+      );
+      if (Number(conflict && conflict.c ? conflict.c : 0) > 0) continue;
+      const patientId = patients[(ci * 5 + k * 3) % patients.length].patient_id;
+      await db.insert('visit', {
+        patient_id: patientId,
+        dentist_id: dentistId,
+        clinic_id: clinicId,
+        visit_date: dateStr,
+        visit_time: times[k],
+        special_note: k === 0 ? '意向项目：超声波洁牙（预估 ¥280）' : null,
+        attended: 0,
+        cancelled: 0,
+        cancel_reason: null,
+        cancelled_at: null,
+        created_at: dateStr + ' 08:00:00'
+      });
+      need--;
+      added.pending++;
+    }
+  }
+
+  /* 重点患者：保证小程序首页能看到“下次就诊 / 复诊提醒” */
+  const demos = [
+    { account: '13810000000', dentist: 0, clinic: 0, days: 1, time: '10:00', note: '复诊提醒演示：请按时到诊' },
+    { account: '13810006165', dentist: 4, clinic: 1, days: 2, time: '10:30', note: '复诊提醒演示：种植体复查' }
+  ];
+  const tomorrow = ymd(addDays(today, 1));
+  for (const d of demos) {
+    const u = await db.get(
+      `SELECT p.patient_id FROM sys_user u
+        JOIN patient p ON p.patient_id = u.patient_id
+       WHERE u.account = ?`,
+      [d.account]
+    );
+    if (!u) continue;
+    const exists = await db.get(
+      `SELECT COUNT(*) AS c FROM visit
+        WHERE patient_id = ? AND visit_date >= ? AND cancelled = 0`,
+      [u.patient_id, tomorrow]
+    );
+    if (Number(exists && exists.c ? exists.c : 0) > 0) continue;
+    const dateStr2 = ymd(addDays(today, d.days));
+    const dentistId = dentists[Math.min(d.dentist, dentists.length - 1)].dentist_id;
+    const clinicId = clinics[Math.min(d.clinic, clinics.length - 1)].clinic_id;
+    const conflict = await db.get(
+      `SELECT COUNT(*) AS c FROM visit
+        WHERE dentist_id = ? AND visit_date = ? AND visit_time = ? AND cancelled = 0`,
+      [dentistId, dateStr2, d.time]
+    );
+    if (Number(conflict && conflict.c ? conflict.c : 0) > 0) continue;
+    await db.insert('visit', {
+      patient_id: u.patient_id,
+      dentist_id: dentistId,
+      clinic_id: clinicId,
+      visit_date: dateStr2,
+      visit_time: d.time,
+      special_note: d.note,
+      attended: 0,
+      cancelled: 0,
+      cancel_reason: null,
+      cancelled_at: null,
+      created_at: dateStr + ' 08:00:00'
+    });
+    added.future++;
+  }
+  return added;
+}
+
 async function reset() {
   const tables = ['invoice', 'visit_treatment', 'performance', 'visit', 'patient_allergy',
     'dentist_qualification', 'treatment', 'qualification', 'dentist', 'allergy', 'patient', 'clinic', 'sys_user'];
@@ -101,7 +198,10 @@ async function reset() {
 
 async function seed({ force = false } = {}) {
   if (force) await reset();
-  else if (!(await isEmpty())) return { seeded: false };
+  if (!(await isEmpty())) {
+    const demo = await ensureTodayDemo();
+    return { seeded: false, demo };
+  }
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -331,7 +431,7 @@ async function seed({ force = false } = {}) {
     }
   }
 
-  return {
+  const result = {
     seeded: true,
     clinics: clinicIds.length,
     dentists: dentistIds.length,
@@ -340,6 +440,8 @@ async function seed({ force = false } = {}) {
     invoices: invoicedVisits.size,
     quarters: archived.reverse()
   };
+  result.demo = await ensureTodayDemo();
+  return result;
 }
 
 /* 按季度汇总牙医业绩（保留两位小数；口径见 config.business） */
@@ -391,4 +493,4 @@ function quarterRange(quarter) {
   return { from, to };
 }
 
-module.exports = { seed, reset, computeQuarter, quarterRange, quarterOf, prevQuarter, ymd, addDays };
+module.exports = { seed, reset, ensureTodayDemo, computeQuarter, quarterRange, quarterOf, prevQuarter, ymd, addDays };

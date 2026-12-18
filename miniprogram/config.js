@@ -2,13 +2,12 @@
 // 部署配置 —— 生产域名 huanghuacaihub.cn（服务器实例 b0922dce065445a1b53eeefbefe16337）
 //
 // 按 envVersion 智能切换：
-//   - release（正式版）        → https://huanghuacaihub.cn
-//   - develop / trial（开发版、体验版，含真机预览）→ 局域网调试地址
+//   - release（正式版）        → https://huanghuacaihub.cn（域名备案已通过）
+//   - develop / trial（开发版、体验版）→ 云服务器调试口 http://47.92.72.69:3700
 //   - 开发者工具内             → http://127.0.0.1:3700
 //
-// 真机预览要求：手机与电脑同一 WiFi，电脑后端在 3700 端口运行，
-// 且 Windows 防火墙放行 3700 入站。
-// 上线前在开发设置「服务器域名 → request 合法域名」登记 huanghuacaihub.cn。
+// 云服务器 3700 已放行，体验版真机无需与电脑同 WiFi。
+// 正式版上线前在开发设置「服务器域名 → request 合法域名」登记 huanghuacaihub.cn。
 // =========================================================================
 
 const PROD_BASE = 'https://huanghuacaihub.cn';

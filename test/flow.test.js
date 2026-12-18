@@ -45,7 +45,8 @@ async function call(token, path, method, body) {
   console.log('   明细 =', row.detail_count, '项，金额 =', row.amount);
 
   const inv = await call(t, '/api/visits/' + target.visit_id + '/invoice', 'POST', {});
-  console.log('③ 已开结算单 #' + inv.invoice_id, inv.total_price);
+  const issued = inv.invoice || inv;
+  console.log('③ 已开结算单 #' + issued.invoice_id, issued.total_price);
 
   const after = await call(t, '/api/portal/staff/dashboard');
   console.log('操作后 今日营收 =', after.kpi.today_revenue, '单数 =', after.kpi.today_invoices);
